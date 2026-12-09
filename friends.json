@@ -14,6 +14,12 @@
         "avatar": "assets/friends/3.png",
         "dedicatoria": "Hola..."
     }, 
+       {
+        "nombre": "DAZAI",
+        "alias": "The emo",
+        "avatar": "assets/images/avatars/dazai.gif",
+        "dedicatoria": "Bueno aca dejando mi pequeña firma, ya mucho tiempo que te conozco espero que todo nice entre nosotros y un sabio consejo para los demas, no sean enemigos de lala no les conviene :'v, no se como te conoci pero creo que fue por un man que ahora lo super quemaste jaja, pero en fin espero que nos sigamos llevando bien asi como hasta ahora."
+    },
     
     {
         "nombre": "HOSHI",
@@ -32,12 +38,6 @@
         "alias": "Beautiful",
         "avatar": "assets/images/avatars/anaBanana.gif",
         "dedicatoria": "♥♥♥♥♥♥"
-    },
-    {
-        "nombre": "DAZAI",
-        "alias": "The emo",
-        "avatar": "assets/images/avatars/dazai.gif",
-        "dedicatoria": "Bueno aca dejando mi pequeña firma, ya mucho tiempo que te conozco espero que todo nice entre nosotros y un sabio consejo para los demas, no sean enemigos de lala no les conviene :'v, no se como te conoci pero creo que fue por un man que ahora lo super quemaste jaja, pero en fin espero que nos sigamos llevando bien asi como hasta ahora."
     },
     {
         "nombre": "SHANKS",
