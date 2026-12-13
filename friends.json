@@ -2,13 +2,15 @@
         "nombre": "DANI",
         "alias": "Mi Bebote",
         "avatar": "assets/friends/1.png",
-        "dedicatoria": "han sido unos años complejos para ambos, desde que éramos amigos, hasta hoy en día que eres mi compañera de vida, a pesar de que hemos pasado por mucho, jamás te he sacado de mi corazón, pero a pesar de todo... eres la mujer mas impresionante, admirable, inteligente y un cien fin de cosas positivas que tengo guardadas en mi corazón para ti, mas que dedicatoria, es un recordatorio de lo mucho que amo todo tu ser, lo divertida que eres, la maravillosa persona que te has convertido y espero que tu alma con la mía puedan seguir fundiéndose en un futuro prometedor, que podamos escribir las historias mas hermosa de todas, te amo mucho bb <3"
-    },{
+        "dedicatoria": "han sido unos años complejos para ambos, desde que éramos amigos, hasta hoy en día que eres mi compañera de vida, a pesar de que hemos pasado por mucho, jamás te he sacado de mi corazón, pero a pesar de todo... eres la mujer mas impresionante, admirable, inteligente y un cien fin de cosas positivas que tengo guardadas en mi corazón para ti, mas que dedicatoria, es un recordatorio de lo mucho que amo todo tu ser, lo divertida que eres, la maravillosa persona que te has convertido y espero que tu alma con la mía puedan seguir fundiéndose en un futuro prometedor, que podamos escribir las historias mas hermosa de todas, te amo mucho bb <3",
+         "web":"https://xat.me/DaniBanMode"
+        },{
         "nombre": "TOUKA",
         "alias": "Amigovia",
         "avatar": "assets/friends/2.png",
-        "dedicatoria": "Eres una gran amiga, una de las mejores en realidad, a pesar de que hay ciertas cosas que no estoy de acuerdo contigo, pero sabes que cada paso o acción que tomes siempre te apoyaré y lo sabes. Te quiero mucho bb, sigue mirando adelante y no dejes que nada te desanime ❤"
-    },    {
+        "dedicatoria": "Eres una gran amiga, una de las mejores en realidad, a pesar de que hay ciertas cosas que no estoy de acuerdo contigo, pero sabes que cada paso o acción que tomes siempre te apoyaré y lo sabes. Te quiero mucho bb, sigue mirando adelante y no dejes que nada te desanime ❤",
+        "web":"https://xat.me/ImissRight"
+        },    {
         "nombre": "Neaxgear",
         "alias": "weko",
         "avatar": "assets/friends/3.png",
@@ -18,10 +20,25 @@
         "nombre": "DAZAI",
         "alias": "The emo",
         "avatar": "assets/friends/3.png",
-        "dedicatoria": "Bueno aca dejando mi pequeña firma, ya mucho tiempo que te conozco espero que todo nice entre nosotros y un sabio consejo para los demas, no sean enemigos de lala no les conviene :'v, no se como te conoci pero creo que fue por un man que ahora lo super quemaste jaja, pero en fin espero que nos sigamos llevando bien asi como hasta ahora."
+        "dedicatoria": "Bueno aca dejando mi pequeña firma, ya mucho tiempo que te conozco espero que todo nice entre nosotros y un sabio consejo para los demas, no sean enemigos de lala no les conviene :'v, no se como te conoci pero creo que fue por un man que ahora lo super quemaste jaja, pero en fin espero que nos sigamos llevando bien asi como hasta ahora.",
+         "web":"https://xat.me/dazai"
     },
-    
-    {
+          {
+        "nombre": "GEAR",
+        "alias": "Zzz piecezzz",
+        "avatar": "assets/friends/4.png",
+        "dedicatoria": "Juviaaa, me gusta ver que seguís presente a pesar de los años, fuíste de las primeras en recibirme otra vez en mi regreso y espero que sigas estando presente por muchos años más.Te quiero.",
+        "web":" https://xat.me/idde8digitos"
+       
+    },
+     {
+        "nombre": "Luis",
+        "alias": "Hermanito",
+        "avatar": "assets/friends/5.png",
+        "dedicatoria": "Hola Hermanita, paso a dejarte mi huella para que perduré a futuras generaciones =] No sin antes haciendo una pequeña recopilación de como te llegué a conocer. Un día como de costumbre paseando por las salas de xat; vi a una chica alegre, que conversaba y bromeaba con toda la sala de una manera muy espontánea. Notaba que usabas mucho el humor negro, uno muy racista pero gracioso. Así que me puse la tarea de hablarte y con el pasar de los días, decirte que seríamos hermanitos de xat, cosa que accediste gustosamente ❤ Desde entonces te hiciste un nombre, un recuerdo muy peculiar de tu persona. Ciertamente ya nos hemos ido conociendo un par de años y espero que nuestra amistad continúe así durante mucho tiempo más, creo que tienes cierta magia en ti y aunque me digas que no eres el mejor ejemplo de persona, si hay cosas que se pueden rescatar de como eres. Antes de despedirme, recuerda que puedes acudir conmigo para todo, así sea para estafas cibernéticas phishing, por problemas emocionales y mucho más... Con mucho cariño de tu hermanito Luis para ti, mi querida Lalita. -Domingo 11 de junio del 2023-",
+        "web":"https://xat.me/tuslatidos"
+    },
+   {
         "nombre": "HOSHI",
         "alias": "hoon",
         "avatar": "assets/images/avatars/hoshi.gif",
@@ -63,12 +80,8 @@
         "avatar": "assets/images/avatars/evangelist.gif",
         "dedicatoria": "GRACIAS DIOSITO PORQUE EL DESTINO ME HIZO CONOCER A ESTA ESKISOAMIKA QUE DURANTE LOS AÑOS CON SUS OCURRENCIAS MARCÓ UNA GRAN DIFERENCIA PARA BIEN TQM LALA CAREPATOLUCA"
     },
-    {
-        "nombre": "Luis",
-        "alias": "Hermanito",
-        "avatar": "assets/images/avatars/tuslatidos.png",
-        "dedicatoria": "Hola Hermanita, paso a dejarte mi huella para que perduré a futuras generaciones =] No sin antes haciendo una pequeña recopilación de como te llegué a conocer. Un día como de costumbre paseando por las salas de xat; vi a una chica alegre, que conversaba y bromeaba con toda la sala de una manera muy espontánea. Notaba que usabas mucho el humor negro, uno muy racista pero gracioso. Así que me puse la tarea de hablarte y con el pasar de los días, decirte que seríamos hermanitos de xat, cosa que accediste gustosamente ❤ Desde entonces te hiciste un nombre, un recuerdo muy peculiar de tu persona. Ciertamente ya nos hemos ido conociendo un par de años y espero que nuestra amistad continúe así durante mucho tiempo más, creo que tienes cierta magia en ti y aunque me digas que no eres el mejor ejemplo de persona, si hay cosas que se pueden rescatar de como eres. Antes de despedirme, recuerda que puedes acudir conmigo para todo, así sea para estafas cibernéticas phishing, por problemas emocionales y mucho más... Con mucho cariño de tu hermanito Luis para ti, mi querida Lalita. -Domingo 11 de junio del 2023-"
-    },
+   
+  
     {
         "nombre": "NEIGE",
         "alias": "Nword",
