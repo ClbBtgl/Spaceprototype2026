@@ -1011,9 +1011,10 @@ const V1 = {
   music: null   // se guarda al primer cambio (la que suena en index.html)
 };
 document.getElementById('nw-title').textContent = V1.song;
+
 fitTitle();
 
-let isV2 = false, switching = false, localAudio = null;
+let isV2 = false, switching = false, localAudio = null, verToken = 0;
 
 /* texto que se "descifra" */
 function scramble(el, target, dur) {
@@ -1039,18 +1040,18 @@ function fadeTo(a, vol, ms, done) {
     if (k < 1) requestAnimationFrame(st); else if (done) done();
   })(t0);
 }
+const _imgCache = {}, _audCache = {};
 function firstImage(list) {
-  return new Promise(res => {
-    let i = 0;
-    (function next() {
-      if (i >= list.length) return res(null);
-      const im = new Image(), u = list[i++];
-      im.onload = () => res(u); im.onerror = next; im.src = u;
-    })();
-  });
+  const key = list.join('|');
+  if (_imgCache[key]) return _imgCache[key];
+  /* prueba todos a la vez y elige el primero de la lista que exista; el resultado se guarda */
+  const probe = u => new Promise(r => { const im = new Image(); im.onload = () => r(u); im.onerror = () => r(null); im.src = u; });
+  return (_imgCache[key] = Promise.all(list.map(probe)).then(r => r.find(Boolean) || null));
 }
 function firstAudio(list, base) {
-  return new Promise(res => {
+  const key = base + '|' + list.join('|');
+  if (_audCache[key]) return _audCache[key];
+  return (_audCache[key] = new Promise(res => {
     let i = 0;
     (function next() {
       if (i >= list.length) return res(null);
@@ -1061,9 +1062,9 @@ function firstAudio(list, base) {
       a.addEventListener('error', () => { if (!done) { done = true; next(); } });
       a.preload = 'metadata'; a.src = u;
     })();
-  });
+  }));
 }
-function changeMusic(toV2) {
+function changeMusic(toV2, token) {
   const bgm = getBgm();
   const inParent = !!bgm && window.parent !== window;
   if (inParent && V1.music === null) V1.music = bgm.currentSrc || bgm.src;
@@ -1082,6 +1083,7 @@ function changeMusic(toV2) {
 
   if (toV2) {
     firstAudio(V2.music, inParent ? window.parent.location.href : location.href).then(url => {
+      if (token !== verToken) return;
       if (!url) { console.warn('V2: no encontré la canción. Probé:', V2.music); return; }
       play(url);
     });
@@ -1093,11 +1095,13 @@ function changeMusic(toV2) {
 /* cambia TODO el contenido a una versión */
 function applyVersion(toV2) {
   const D = toV2 ? V2 : V1;
+  const token = ++verToken;   /* si cambias muy rápido, las respuestas viejas se ignoran */
   document.documentElement.classList.toggle('v2', toV2);
 
   /* avatar */
   const img = document.getElementById('avatar-img'), fb = document.getElementById('avatar-fallback');
   firstImage(D.avatar).then(u => {
+    if (token !== verToken) return;
     if (u) { img.style.display = ''; fb.style.display = 'none'; img.src = u; }
     else console.warn('No encontré el avatar. Probé:', D.avatar);
   });
@@ -1105,6 +1109,7 @@ function applyVersion(toV2) {
   /* cover del reproductor */
   const cimg = document.getElementById('cover-img'), cfb = document.getElementById('cover-fallback');
   firstImage(D.cover).then(u => {
+    if (token !== verToken) return;
     if (u) { cimg.style.display = ''; cfb.style.display = 'none'; cimg.src = u; }
     else console.warn('No encontré el cover. Probé:', D.cover);
   });
@@ -1124,7 +1129,7 @@ function applyVersion(toV2) {
   lbl.textContent = txt; lbl.setAttribute('data-text', txt);
   document.getElementById('v2-btn').setAttribute('aria-label', txt);
 
-  changeMusic(toV2);
+  changeMusic(toV2, token);
 }
 
 /* efecto glitch */
@@ -1185,6 +1190,10 @@ function switchVersion() {
     () => { btn.disabled = false; switching = false; }
   );
 }
+
+/* precarga (al final, cuando ya existe todo lo que usa): así el cambio es instantáneo y no hay que buscar archivos al hacer clic */
+[V1.avatar, V1.cover, V2.avatar, V2.cover].forEach(firstImage);
+try { firstAudio(V2.music, window.parent !== window ? window.parent.location.href : location.href); } catch (e) {}
 </script>
 </body>
 </html>
