@@ -658,7 +658,7 @@
     <div id="dedi-text"></div>
   </div>
   <div class="dedi-foot">
-    <span class="dedi-foot-note" id="home-note">su casita en internet</span>
+    <span class="dedi-foot-note" id="home-note">Space</span>
     <a class="home-btn empty" id="dedi-home" target="_blank" rel="noopener noreferrer" aria-disabled="true">
       <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <circle class="puff" cx="29" cy="9" r="2.4"/><circle class="puff p2" cx="29" cy="9" r="2"/>
@@ -889,8 +889,8 @@ function openDedicatoria(index) {
   const home = document.getElementById('dedi-home');
   if (/^https?:\/\//i.test(url)) {
     home.href = url; home.classList.remove('empty'); home.removeAttribute('aria-disabled');
-    document.getElementById('home-label').textContent = 'visitar su casita';
-    document.getElementById('home-note').textContent = 'su casita en internet';
+    document.getElementById('home-label').textContent = 'visitar su space';
+    document.getElementById('home-note').textContent = '';
     home.title = url;
   } else {
     home.removeAttribute('href'); home.classList.add('empty'); home.setAttribute('aria-disabled', 'true');
