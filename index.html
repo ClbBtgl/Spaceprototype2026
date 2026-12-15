@@ -3,264 +3,277 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Xatspace2026</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Crimson+Text:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<title>Youtopia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,600;1,400;1,600&family=Caveat:wght@500;700&family=Rock+Salt&display=swap" rel="stylesheet">
 <style>
-  *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
-  html, body { width:100%; height:100%; overflow:hidden; background:#000; font-family:'Cinzel', serif; }
-
-  .scanlines {
-    position:fixed; inset:0; z-index:8; pointer-events:none;
-    background:repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(0,0,0,0.1) 3px, rgba(0,0,0,0.1) 4px);
+  :root {
+    --void: #050308;
+    --orchid: #e0245e;
+    --rose: #ff5c8a;
+    --lilac: #efd3dc;
+    --bone: #f6eaee;
+    --line: rgba(220, 90, 130, .3);
   }
 
-  .vignette {
-    position:fixed; inset:0; z-index:7; pointer-events:none;
-    background:radial-gradient(ellipse at center, transparent 30%, rgba(0,0,0,0.92) 100%);
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: var(--void); color: var(--bone); font-family: 'Cormorant Garamond', serif; }
+
+  /* ───────── FONDO ───────── */
+  #fireCanvas { position: fixed; inset: 0; z-index: 0; width: 100%; height: 100%; }
+  .aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
+  .blob { position: absolute; border-radius: 50%; opacity: .6; will-change: transform; animation: drift var(--t) ease-in-out infinite alternate; }
+  .b1 { width: 52vmax; height: 52vmax; background: radial-gradient(circle, #5c0a2c 0%, transparent 68%); top: -18vmax; left: -14vmax; --t: 19s; }
+  .b2 { width: 44vmax; height: 44vmax; background: radial-gradient(circle, #8a1030 0%, transparent 68%); bottom: -20vmax; right: -12vmax; --t: 23s; opacity: .5; }
+  .b3 { width: 32vmax; height: 32vmax; background: radial-gradient(circle, #2a1550 0%, transparent 68%); top: 35%; left: 60%; --t: 27s; opacity: .55; }
+  @keyframes drift { to { transform: translate(6vmax, 4vmax) scale(1.12); } }
+
+  #sparkles { position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+  .sp { position: absolute; bottom: -30px; color: var(--lilac); opacity: 0; animation: rise var(--d) linear infinite; }
+  @keyframes rise {
+    0%   { transform: translateY(0) rotate(0deg) scale(.6); opacity: 0; }
+    12%  { opacity: var(--o); }
+    85%  { opacity: var(--o); }
+    100% { transform: translateY(-112vh) translateX(var(--x)) rotate(360deg) scale(1.1); opacity: 0; }
   }
 
-  /* ─── CORNER FRAMES ─── */
-  .corner { position:fixed; z-index:9; pointer-events:none; width:50px; height:50px; border-color:rgba(120,40,180,0.35); border-style:solid; }
-  .c-tl { top:18px; left:18px; border-width:1px 0 0 1px; }
-  .c-tr { top:18px; right:18px; border-width:1px 1px 0 0; }
-  .c-bl { bottom:18px; left:18px; border-width:0 0 1px 1px; }
-  .c-br { bottom:18px; right:18px; border-width:0 1px 1px 0; }
-  .corner-dot { position:fixed; z-index:9; pointer-events:none; width:3px; height:3px; border-radius:50%; background:rgba(140,50,200,0.5); }
-  .cd-tl{top:17px;left:17px;} .cd-tr{top:17px;right:17px;} .cd-bl{bottom:17px;left:17px;} .cd-br{bottom:17px;right:17px;}
+  .vignette { position: fixed; inset: 0; z-index: 7; pointer-events: none; background: radial-gradient(ellipse at center, transparent 35%, rgba(0, 0, 0, .88) 100%); }
+  .scanlines { position: fixed; inset: 0; z-index: 8; pointer-events: none; background: repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(0, 0, 0, .12) 3px, rgba(0, 0, 0, .12) 4px); }
 
-  /* ─── CANVAS (fire effect) ─── */
-  #fireCanvas { position:fixed; inset:0; z-index:1; width:100%; height:100%; }
+  .checker-top {
+    position: fixed; top: 0; left: 0; right: 0; height: 10px; z-index: 9; pointer-events: none;
+    background: repeating-conic-gradient(#f2eaee 0 25%, #0a060a 0 50%) 0 0 / 20px 20px;
+    opacity: .85;
+  }
 
-  /* ─── STARS ─── */
-  #stars { position:fixed; inset:0; z-index:2; pointer-events:none; overflow:hidden; }
-  .star { position:absolute; border-radius:50%; background:#fff; animation:twinkle var(--d) ease-in-out infinite alternate; opacity:0; }
-  @keyframes twinkle { 0%{opacity:0;transform:scale(0.5)} 100%{opacity:var(--op);transform:scale(1.2)} }
+  .corner { position: fixed; z-index: 9; pointer-events: none; font-family: 'Rock Salt', cursive; font-size: 14px; color: rgba(255, 92, 138, .45); }
+  .c-tl { top: 24px; left: 22px; } .c-tr { top: 24px; right: 22px; }
+  .c-bl { bottom: 20px; left: 22px; } .c-br { bottom: 20px; right: 22px; }
 
-  /* ─── SPLASH ─── */
+  /* ───────── SPLASH ───────── */
   #splash {
-    position:fixed; inset:0; z-index:10;
-    display:flex; flex-direction:column; align-items:center; justify-content:center;
-    transition:opacity 1s ease, transform 1s ease;
+    position: fixed; inset: 0; z-index: 10;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+    padding: 24px;
+    transition: opacity 1s ease, transform 1s ease;
   }
-  #splash.exit { opacity:0; transform:scale(1.06); pointer-events:none; }
+  #splash.exit { opacity: 0; transform: scale(1.08); pointer-events: none; }
 
-  /* Title */
-  .title-wrap { text-align:center; margin-bottom:8px; position:relative; z-index:3; }
+  .tilt { perspective: 1000px; width: min(640px, 100%); }
+  .win-wrap { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform .18s ease-out; transform-style: preserve-3d; }
 
-  .title-main {
-    font-family:'Cinzel', serif;
-    font-size:clamp(28px, 6vw, 56px);
-    font-weight:900;
-    color:#c044ff;
-    letter-spacing:6px;
-    line-height:1;
-    text-shadow:
-      0 0 10px rgba(180,60,255,0.9),
-      0 0 30px rgba(160,40,240,0.6),
-      0 0 60px rgba(140,20,200,0.4),
-      0 0 100px rgba(100,10,180,0.2);
-    animation:titlePulse 3s ease-in-out infinite;
+  .win {
+    position: relative;
+    background: rgba(14, 6, 14, .9);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    box-shadow: 0 0 0 1px rgba(10, 4, 18, .9), 0 0 60px rgba(224, 36, 94, .2), 0 30px 80px rgba(0, 0, 0, .7), inset 0 1px 0 rgba(255, 255, 255, .07);
+    animation: winIn 1.1s cubic-bezier(.16, 1, .3, 1) both;
   }
-
-  @keyframes titlePulse {
-    0%,100% { text-shadow:0 0 10px rgba(180,60,255,0.9), 0 0 30px rgba(160,40,240,0.6), 0 0 60px rgba(140,20,200,0.4); }
-    50%      { text-shadow:0 0 16px rgba(200,80,255,1),  0 0 50px rgba(180,60,255,0.8),  0 0 90px rgba(140,30,180,0.6); }
+  @keyframes winIn { from { opacity: 0; transform: translateY(40px) scale(.95); } to { opacity: 1; transform: none; } }
+  .win::before {
+    content: ''; position: absolute; inset: -1px; border-radius: 23px; padding: 1px; pointer-events: none;
+    background: linear-gradient(135deg, rgba(224, 36, 94, .8), transparent 35%, transparent 65%, rgba(255, 92, 138, .8));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
   }
 
-  .title-amp { color:rgba(200,100,255,0.4); font-weight:400; margin:0 10px; }
+  .checker { height: 12px; border-radius: 22px 22px 0 0; background: repeating-conic-gradient(#f2eaee 0 25%, #0a060a 0 50%) 0 0 / 24px 24px; opacity: .9; }
 
-  .title-sub {
-    font-family:'Crimson Text', serif;
-    font-style:italic;
-    font-size:clamp(12px,2vw,16px);
-    color:rgba(160,80,220,0.4);
-    letter-spacing:5px;
-    margin-top:10px;
+  .titlebar { display: flex; align-items: center; gap: 14px; padding: 13px 20px; border-bottom: 1px solid var(--line); }
+  .dots { display: flex; gap: 9px; }
+  .dots i { width: 11px; height: 11px; display: block; position: relative; }
+  .dots i::before, .dots i::after { content: ''; position: absolute; left: 50%; top: -2px; width: 2px; height: 15px; background: currentColor; transform: translateX(-50%) rotate(45deg); }
+  .dots i::after { transform: translateX(-50%) rotate(-45deg); }
+  .dots i:nth-child(1) { color: var(--rose); } .dots i:nth-child(2) { color: #bdb3b8; } .dots i:nth-child(3) { color: var(--orchid); }
+  .tb-title { font-family: 'Rock Salt', cursive; font-size: 13px; color: var(--lilac); opacity: .85; }
+  .tb-line { flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+  .tb-live { display: flex; align-items: center; gap: 7px; font-style: italic; font-size: 15px; color: rgba(239, 211, 220, .7); }
+  .tb-live::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #7dffb0; box-shadow: 0 0 10px #7dffb0; animation: blink 1.6s ease-in-out infinite; }
+  @keyframes blink { 50% { opacity: .25; } }
+
+  .win-body { padding: 50px 30px 46px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+  @keyframes up { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  /* título con foil + fantasmas glitch */
+  .title {
+    position: relative; margin-top: 10px;
+    font-family: 'Rock Salt', cursive; font-weight: 400; letter-spacing: 2px;
+    font-size: clamp(30px, 7.4vw, 56px); line-height: 1.25;
+    background: linear-gradient(100deg, #fff 0%, var(--lilac) 25%, var(--orchid) 50%, var(--rose) 75%, #fff 100%);
+    background-size: 250% 100%;
+    -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 16px rgba(224, 36, 94, .55));
+    animation: foil 6s linear infinite, titleIn 1.2s cubic-bezier(.16, 1, .3, 1) .65s backwards;
   }
+  @keyframes foil { to { background-position: -250% 0; } }
+  @keyframes titleIn { from { opacity: 0; transform: translateY(24px) scale(.94); } }
+  .title::before, .title::after {
+    content: attr(data-text); position: absolute; inset: 0; pointer-events: none;
+    -webkit-text-fill-color: currentColor; opacity: 0; mix-blend-mode: screen;
+  }
+  .title::before { color: #00e5ff; animation: gh1 5s steps(1) infinite; }
+  .title::after  { color: #ff2d6f; animation: gh2 5s steps(1) infinite; }
+  @keyframes gh1 { 0%, 90%, 100% { opacity: 0; } 91% { opacity: .85; transform: translate(-5px, 1px); clip-path: inset(0 0 58% 0); } 94% { opacity: .85; transform: translate(4px, -1px); clip-path: inset(44% 0 0 0); } 97% { opacity: 0; } }
+  @keyframes gh2 { 0%, 90%, 100% { opacity: 0; } 92% { opacity: .85; transform: translate(5px, 0); clip-path: inset(52% 0 0 0); } 95% { opacity: .85; transform: translate(-4px, 1px); clip-path: inset(0 0 48% 0); } 98% { opacity: 0; } }
 
+  .sub { margin-top: 4px; font-family: 'Caveat', cursive; font-weight: 700; font-size: 30px; color: var(--lilac); transform: rotate(-3deg); opacity: 0; animation: up .9s cubic-bezier(.16, 1, .3, 1) 1.05s forwards; }
+  .sub::before { content: '✕ '; color: var(--rose); } .sub::after { content: ' ✕'; color: var(--rose); }
 
-  .ornament { display:flex; align-items:center; gap:14px; margin:20px 0 24px; width:min(320px,70vw); }
-  .orn-line { flex:1; height:1px; background:linear-gradient(90deg, transparent, rgba(120,40,180,0.4), transparent); }
-  .orn-glyph { font-size:12px; color:rgba(140,50,200,0.5); }
+  .ornament { display: flex; align-items: center; gap: 14px; margin: 22px 0 28px; width: min(320px, 70%); opacity: 0; animation: up .9s ease 1.2s forwards; }
+  .orn-line { flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); }
+  .orn-glyph { font-size: 13px; color: var(--rose); animation: spin 8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
 
-
+  /* botón */
   .start-btn {
-    position:relative;
-    background:transparent;
-    border:1px solid rgba(140,50,200,0.5);
-    border-radius:2px;
-    padding:18px 56px;
-    cursor:pointer;
-    font-family:'Cinzel', serif;
-    font-size:13px;
-    font-weight:700;
-    color:#b060f0;
-    letter-spacing:5px;
-    text-transform:uppercase;
-    outline:none;
-    transition:all 0.3s;
-    overflow:hidden;
-    box-shadow:0 0 20px rgba(140,30,180,0.15), inset 0 0 20px rgba(100,10,180,0.08);
-    text-shadow:0 0 10px rgba(180,60,255,0.5);
+    position: relative; display: inline-flex; align-items: center; gap: 14px;
+    padding: 17px 44px;
+    border: 2px solid rgba(255, 255, 255, .9); border-radius: 999px;
+    background: linear-gradient(120deg, var(--orchid), var(--rose));
+    color: #fff; cursor: pointer; outline: none;
+    font-family: 'Rock Salt', cursive; font-size: 17px; letter-spacing: 1px;
+    text-shadow: 0 1px 8px rgba(0, 0, 0, .45);
+    box-shadow: 0 0 0 4px rgba(10, 4, 14, .95), 0 0 32px rgba(224, 36, 94, .65), 0 12px 30px rgba(0, 0, 0, .55);
+    transition: scale .25s, rotate .25s, box-shadow .25s;
+    overflow: visible;
+    opacity: 0; animation: up .9s cubic-bezier(.16, 1, .3, 1) 1.35s forwards, floaty 3s ease-in-out 2.3s infinite alternate;
+  }
+  @keyframes floaty { to { translate: 0 -7px; } }
+  .start-btn:hover { scale: 1.08; rotate: -1.5deg; box-shadow: 0 0 0 4px rgba(10, 4, 14, .95), 0 0 50px rgba(255, 92, 138, .9), 0 14px 34px rgba(0, 0, 0, .6); }
+  .start-btn:active { scale: .94; }
+  .start-btn:disabled { pointer-events: none; filter: saturate(.5) brightness(.8); }
+  .start-btn .ring { position: absolute; inset: -2px; border-radius: 999px; pointer-events: none; border: 2px solid rgba(255, 92, 138, .9); animation: ring 2.4s ease-out infinite; }
+  .start-btn .ring.r2 { animation-delay: 1.2s; }
+  @keyframes ring { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.3, 1.9); opacity: 0; } }
+  .start-btn .heart { display: inline-block; animation: beat 1.3s ease-in-out infinite; }
+  @keyframes beat { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.35); } 30% { transform: scale(1); } 45% { transform: scale(1.2); } }
+  .lbl { position: relative; display: inline-block; }
+  .lbl::before, .lbl::after { content: attr(data-text); position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+  .lbl::before { color: #00f0ff; } .lbl::after { color: #ff2d6f; }
+  .start-btn:hover .lbl::before { opacity: .9; animation: la .35s steps(2) infinite; }
+  .start-btn:hover .lbl::after  { opacity: .9; animation: lb .35s steps(2) infinite; }
+  @keyframes la { 0% { transform: translate(-2px, 1px); clip-path: inset(0 0 55% 0); } 100% { transform: translate(2px, -1px); clip-path: inset(40% 0 0 0); } }
+  @keyframes lb { 0% { transform: translate(2px, -1px); clip-path: inset(50% 0 0 0); } 100% { transform: translate(-2px, 1px); clip-path: inset(0 0 45% 0); } }
+
+
+  /* pegatinas decorativas */
+  .tag {
+    position: absolute; z-index: 3; padding: 6px 16px; border-radius: 8px;
+    font-family: 'Rock Salt', cursive; font-size: 12px; color: #fff;
+    border: 2px dashed rgba(255, 255, 255, .8);
+    box-shadow: 0 0 0 3px rgba(10, 4, 14, .85), 0 8px 20px rgba(0, 0, 0, .5);
+  }
+  .tag.t1 { top: 58px; right: -14px; transform: rotate(8deg); background: linear-gradient(135deg, var(--orchid), #8f0f3a); animation: bob 3.4s ease-in-out infinite alternate; }
+  .tag.t2 { bottom: 56px; left: -16px; transform: rotate(-7deg); background: linear-gradient(135deg, #151015, #3a3040); animation: bob 4s ease-in-out infinite alternate-reverse; }
+  @keyframes bob { to { translate: 0 -8px; } }
+
+
+  /* ───────── BRILLOS ───────── */
+  .win-body { position: relative; }
+  .glitter { position: absolute; inset: 0; pointer-events: none; overflow: visible; }
+  .tw {
+    position: absolute; width: var(--z); height: var(--z); opacity: 0;
+    background: radial-gradient(circle, #fff 0 12%, rgba(255, 190, 215, .9) 30%, transparent 70%);
+    clip-path: polygon(50% 0, 60% 40%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 40%);
+    animation: twinkle var(--d) ease-in-out infinite;
+    animation-delay: var(--dl);
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0; transform: scale(.2) rotate(0deg); }
+    45% { opacity: 1; transform: scale(1) rotate(90deg); }
+    70% { opacity: .5; transform: scale(.6) rotate(150deg); }
+  }
+  .tw.big { --z: 34px; }
+  .tw.cy { background: radial-gradient(circle, #fff 0 12%, rgba(120, 240, 255, .9) 30%, transparent 70%); }
+  .title { overflow: visible; }
+  .title-glow {
+    position: absolute; left: 50%; top: 50%; width: 120%; height: 160%; transform: translate(-50%, -50%);
+    background: radial-gradient(ellipse, rgba(224, 36, 94, .28), transparent 65%);
+    filter: blur(8px); pointer-events: none; z-index: -1;
+    animation: glowPulse 3.5s ease-in-out infinite alternate;
+  }
+  @keyframes glowPulse { from { opacity: .5; transform: translate(-50%, -50%) scale(.92); } to { opacity: 1; transform: translate(-50%, -50%) scale(1.06); } }
+
+  .press { font-family: 'Rock Salt', cursive; font-size: 12px; color: rgba(255, 92, 138, .55); letter-spacing: 1px; animation: blink 2.4s ease-in-out infinite; }
+
+  /* estela */
+  .trail { position: fixed; z-index: 999; pointer-events: none; color: var(--lilac); animation: trailFade .9s ease-out forwards; transform: translate(-50%, -50%); }
+  @keyframes trailFade {
+    0%   { opacity: 1; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+    100% { opacity: 0; transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(.2) rotate(180deg); }
   }
 
-  .start-btn::before {
-    content:'';
-    position:absolute; inset:0;
-    background:linear-gradient(90deg, transparent 0%, rgba(160,50,220,0.12) 30%, rgba(255,70,90,0.2) 50%, rgba(160,50,220,0.12) 70%, transparent 100%);
-    background-size:200% 100%;
-    animation:btnShimmer 2.5s ease-in-out infinite;
-  }
-  @keyframes btnShimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
-
-  .start-btn::after { content:'◆'; position:absolute; top:5px; left:8px; font-size:8px; color:rgba(140,50,200,0.35); }
-
-  .start-btn:hover {
-    border-color:rgba(200,80,255,0.8);
-    color:#cc88ff;
-    box-shadow:0 0 35px rgba(160,40,220,0.4), inset 0 0 30px rgba(120,20,180,0.12);
-    letter-spacing:6px;
-  }
-  .start-btn:active { transform:scale(0.97); }
-  .start-btn:disabled { opacity:0.3; cursor:default; }
-
-  .btn-pulse {
-    position:absolute; inset:-1px;
-    border:1px solid rgba(160,50,220,0.25);
-    border-radius:2px;
-    animation:bPulse 2.5s ease-in-out infinite;
-    pointer-events:none;
-  }
-  @keyframes bPulse { 0%,100%{opacity:0.3;transform:scale(1)} 50%{opacity:0.9;transform:scale(1.025)} }
-
-  .hint {
-    margin-top:22px;
-    font-family:'Crimson Text', serif;
-    font-style:italic;
-    font-size:13px;
-    color:rgba(140,60,200,0.3);
-    letter-spacing:3px;
-    animation:hBlink 3s ease-in-out infinite;
-  }
-  @keyframes hBlink { 0%,100%{opacity:0.3} 50%{opacity:0.9} }
+  /* ───────── DESTELLO + GLITCH ───────── */
+  #flash { position: fixed; inset: 0; z-index: 100; background: #04000a; opacity: 0; pointer-events: none; transition: opacity .25s; }
+  #flash.on { opacity: 1; pointer-events: all; }
 
   @keyframes glitchShake {
     0%   { transform: translate(0, 0) skewX(0deg); }
     10%  { transform: translate(-3px, 1px) skewX(-1deg); }
-    20%  { transform: translate(4px, -2px) skewX(0.5deg); }
+    20%  { transform: translate(4px, -2px) skewX(.5deg); }
     30%  { transform: translate(-2px, 3px) skewX(1deg); }
-    40%  { transform: translate(5px, -1px) skewX(-0.5deg); }
+    40%  { transform: translate(5px, -1px) skewX(-.5deg); }
     50%  { transform: translate(-4px, 2px) skewX(0deg); }
     60%  { transform: translate(2px, -3px) skewX(-1deg); }
-    70%  { transform: translate(-5px, 1px) skewX(0.5deg); }
+    70%  { transform: translate(-5px, 1px) skewX(.5deg); }
     80%  { transform: translate(3px, -2px) skewX(0deg); }
-    90%  { transform: translate(-2px, 3px) skewX(-0.5deg); }
+    90%  { transform: translate(-2px, 3px) skewX(-.5deg); }
     100% { transform: translate(0, 0) skewX(0deg); }
   }
 
-  /* ─── FLASH ─── */
-  #flash { position:fixed; inset:0; z-index:100; background:#04000a; opacity:0; pointer-events:none; transition:opacity 0.25s; }
-  #flash.on { opacity:1; pointer-events:all; }
+  #glitch-overlay { position: fixed; inset: 0; z-index: 200; pointer-events: none; opacity: 0; display: none; }
+  #glitch-overlay.active { display: block; opacity: 1; }
+  #glitch-overlay .g-scan { position: absolute; inset: 0; background: repeating-linear-gradient(to bottom, transparent 0, transparent 2px, rgba(0, 240, 255, .05) 2px, rgba(0, 240, 255, .05) 4px); animation: gScan .08s steps(1) infinite; }
+  @keyframes gScan { 0% { transform: translateY(0); } 25% { transform: translateY(-4px); } 50% { transform: translateY(2px); } 75% { transform: translateY(-2px); } 100% { transform: translateY(4px); } }
+  #glitch-canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+  .g-tear { position: absolute; left: 0; right: 0; background: rgba(0, 0, 0, .85); animation: gTear .12s steps(1) infinite; mix-blend-mode: screen; }
+  @keyframes gTear { 0% { transform: translateX(0); } 20% { transform: translateX(-30px); } 40% { transform: translateX(20px); } 60% { transform: translateX(-10px); } 80% { transform: translateX(15px); } 100% { transform: translateX(0); } }
+  .g-band { position: absolute; left: 0; right: 0; animation: gBand .1s steps(1) infinite; pointer-events: none; }
+  @keyframes gBand { 0%, 100% { opacity: 0; } 50% { opacity: 1; } }
 
-  /* ─── GLITCH OVERLAY ─── */
-  #glitch-overlay {
-    position:fixed; inset:0; z-index:200; pointer-events:none;
-    opacity:0; display:none;
-  }
-  #glitch-overlay.active { display:block; opacity:1; }
+  /* ───────── PERFIL (iframe) ───────── */
+  #profile-frame { position: fixed; inset: 0; z-index: 50; border: none; width: 100%; height: 100%; opacity: 0; pointer-events: none; transition: opacity .6s ease; }
+  #profile-frame.visible { opacity: 1; pointer-events: all; }
 
-  /* Scanline distortion layer */
-  #glitch-overlay .g-scan {
-    position:absolute; inset:0;
-    background:repeating-linear-gradient(
-      to bottom,
-      transparent 0px,
-      transparent 2px,
-      rgba(0,255,100,0.03) 2px,
-      rgba(0,255,100,0.03) 4px
-    );
-    animation: gScanMove 0.08s steps(1) infinite;
+  @media (max-width: 560px) {
+    .tag.t1 { right: -6px; } .tag.t2 { left: -6px; }
+    .win-body { padding: 36px 18px 28px; }
+    .start-btn { padding: 15px 34px; }
   }
-  @keyframes gScanMove {
-    0%   { transform:translateY(0); }
-    25%  { transform:translateY(-4px); }
-    50%  { transform:translateY(2px); }
-    75%  { transform:translateY(-2px); }
-    100% { transform:translateY(4px); }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    .sub, .ornament, .start-btn { opacity: 1; }
   }
-
-  /* RGB channel split canvas */
-  #glitch-canvas { position:absolute; inset:0; width:100%; height:100%; }
-
-  /* Horizontal tear strips */
-  .g-tear {
-    position:absolute; left:0; right:0;
-    background:rgba(0,0,0,0.85);
-    animation:gTearAnim 0.12s steps(1) infinite;
-    mix-blend-mode: screen;
-  }
-  @keyframes gTearAnim {
-    0%   { transform:translateX(0); }
-    20%  { transform:translateX(-30px); }
-    40%  { transform:translateX(20px); }
-    60%  { transform:translateX(-10px); }
-    80%  { transform:translateX(15px); }
-    100% { transform:translateX(0); }
-  }
-
-  /* Static noise overlay */
-  #glitch-noise {
-    position:absolute; inset:0;
-    opacity:0.12;
-    animation:noiseFlicker 0.05s steps(1) infinite;
-  }
-  @keyframes noiseFlicker {
-    0%,100% { opacity:0.12; }
-    50%     { opacity:0.22; }
-  }
-
-  /* Color flash bands */
-  .g-band {
-    position:absolute; left:0; right:0;
-    animation:gBandFlash 0.1s steps(1) infinite;
-    pointer-events:none;
-  }
-  @keyframes gBandFlash {
-    0%,100% { opacity:0; }
-    50%     { opacity:1; }
-  }
-
-  /* ─── IFRAME ─── */
-  #profile-frame { position:fixed; inset:0; z-index:50; border:none; width:100%; height:100%; opacity:0; pointer-events:none; transition:opacity 0.6s ease; }
-  #profile-frame.visible { opacity:1; pointer-events:all; }
 </style>
 </head>
 <body>
 
 <canvas id="fireCanvas"></canvas>
-<div id="stars"></div>
+<div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div id="sparkles"></div>
 <div class="vignette"></div>
 <div class="scanlines"></div>
-<div class="corner c-tl"></div><div class="corner c-tr"></div>
-<div class="corner c-bl"></div><div class="corner c-br"></div>
-<div class="corner-dot cd-tl"></div><div class="corner-dot cd-tr"></div>
-<div class="corner-dot cd-bl"></div><div class="corner-dot cd-br"></div>
+<div class="checker-top"></div>
+<div class="corner c-tl">✕</div><div class="corner c-tr">✕</div>
+<div class="corner c-bl">†</div><div class="corner c-br">♡</div>
 
 <div id="flash"></div>
 
-<!-- Glitch transition overlay -->
+<!-- Capa de glitch para la transición -->
 <div id="glitch-overlay">
   <div class="g-scan"></div>
   <canvas id="glitch-canvas"></canvas>
-  <div id="glitch-noise"></div>
   <div class="g-tear" style="top:15%;height:3px;animation-delay:0s;"></div>
-  <div class="g-tear" style="top:32%;height:2px;animation-delay:0.03s;"></div>
-  <div class="g-tear" style="top:48%;height:5px;animation-delay:0.06s;"></div>
-  <div class="g-tear" style="top:67%;height:2px;animation-delay:0.02s;"></div>
-  <div class="g-tear" style="top:83%;height:4px;animation-delay:0.05s;"></div>
-  <div class="g-band" style="top:20%;height:40px;background:rgba(160,0,255,0.08);animation-delay:0.04s;"></div>
-  <div class="g-band" style="top:55%;height:20px;background:rgba(0,255,150,0.06);animation-delay:0.07s;"></div>
-  <div class="g-band" style="top:75%;height:60px;background:rgba(60,60,255,0.07);animation-delay:0.01s;"></div>
+  <div class="g-tear" style="top:32%;height:2px;animation-delay:.03s;"></div>
+  <div class="g-tear" style="top:48%;height:5px;animation-delay:.06s;"></div>
+  <div class="g-tear" style="top:67%;height:2px;animation-delay:.02s;"></div>
+  <div class="g-tear" style="top:83%;height:4px;animation-delay:.05s;"></div>
+  <div class="g-band" style="top:20%;height:40px;background:rgba(224,36,94,.1);animation-delay:.04s;"></div>
+  <div class="g-band" style="top:55%;height:20px;background:rgba(0,240,255,.08);animation-delay:.07s;"></div>
+  <div class="g-band" style="top:75%;height:60px;background:rgba(255,255,255,.06);animation-delay:.01s;"></div>
 </div>
 
 <iframe id="profile-frame" src="" title="Profile"></iframe>
@@ -272,389 +285,341 @@
 </audio>
 
 <div id="splash">
-  <div class="title-wrap">
-    <div class="title-main">There's <span class="title-amp">a</span> Home</div>
-    <div class="title-sub">Welcome</div>
+  <div class="tilt" id="tilt">
+    <div class="win-wrap" id="winWrap">
+      <div class="win">
+                <div class="tag t2">† enter † </div>
+
+        <div class="checker"></div>
+        <div class="titlebar">
+          <div class="dots"><i></i><i></i><i></i></div>
+          <span class="tb-title">✕ welcome ✕</span>
+          <div class="tb-line"></div>
+          <span class="tb-live">online</span>
+        </div>
+
+        <div class="win-body">
+          <div class="glitter" id="glitter"></div>
+          <h1 class="title" data-text="ENTER YOUTOPIA">ENTER YOUTOPIA</h1>
+          <div class="sub">Welcome</div>
+
+          <div class="ornament">
+            <div class="orn-line"></div><div class="orn-glyph">✦</div><div class="orn-line"></div>
+          </div>
+
+          <button class="start-btn" id="startBtn" onclick="startGame()">
+            <span class="ring"></span><span class="ring r2"></span>
+            <span class="heart">♥</span>
+            <span class="lbl" data-text="Enter">Enter</span>
+            <span class="heart">♥</span>
+          </button>
+
+        </div>
+
+      </div>
+    </div>
   </div>
-
-  <div class="ornament">
-    <div class="orn-line"></div>
-    <div class="orn-glyph">◈</div>
-    <div class="orn-line"></div>
-  </div>
-
-  <button class="start-btn" id="startBtn" onclick="startGame()">
-    <div class="btn-pulse"></div>
-    ◆ &nbsp; Enter &nbsp; ◆
-  </button>
-
-  <div class="hint">— Youtopia —</div>
+  <div class="press">press enter ✕</div>
 </div>
 
 <script>
+/* ── estelas de fuego del primer diseño (detrás de la ventana) ── */
+const fire = (function () {
+  const canvas = document.getElementById('fireCanvas'), ctx = canvas.getContext('2d');
+  let W, H, cx, cy, run = true, raf = 0;
+  function resize() {
+    W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; cx = W / 2; cy = H / 2;
+    ctx.fillStyle = '#050308'; ctx.fillRect(0, 0, W, H);
+  }
+  resize(); window.addEventListener('resize', resize);
 
+  const COLORS = [[255,255,255],[255,200,210],[255,100,130],[220,40,70],[180,10,30],[120,0,20]];
+  const randColor = bright => bright ? COLORS[Math.floor(Math.random() * 3)] : COLORS[2 + Math.floor(Math.random() * 4)];
 
-const canvas = document.getElementById('fireCanvas');
-const ctx    = canvas.getContext('2d');
-let W, H, cx, cy;
+  /* sprites pre-dibujados: 1 drawImage por partícula en vez de 2 gradientes (mucho más liviano) */
+  const cache = {};
+  function sprite(c, bright, soft) {
+    const k = c.join(',') + (bright ? 'b' : '') + (soft ? 's' : '');
+    if (cache[k]) return cache[k];
+    const s = document.createElement('canvas'); s.width = s.height = 64;
+    const g = s.getContext('2d'), r = c[0], gg = c[1], b = c[2];
+    const grd = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    if (soft) {
+      grd.addColorStop(0, `rgba(${r},${gg},${b},1)`); grd.addColorStop(1, `rgba(${r},${gg},${b},0)`);
+    } else {
+      grd.addColorStop(0, bright ? 'rgba(255,255,255,1)' : `rgba(${r},${gg},${b},1)`);
+      grd.addColorStop(.14, `rgba(${r},${gg},${b},.9)`);
+      grd.addColorStop(.3, `rgba(${r},${gg},${b},.35)`);
+      grd.addColorStop(.6, `rgba(${r},${gg},${b},.08)`);
+      grd.addColorStop(1, `rgba(${r},${gg},${b},0)`);
+    }
+    g.fillStyle = grd; g.fillRect(0, 0, 64, 64);
+    return (cache[k] = s);
+  }
+  function blit(c, bright, soft, x, y, rad, a) {
+    ctx.globalAlpha = Math.max(0, Math.min(1, a));
+    ctx.drawImage(sprite(c, bright, soft), x - rad, y - rad, rad * 2, rad * 2);
+  }
 
-function resize() {
-  W = canvas.width  = window.innerWidth;
-  H = canvas.height = window.innerHeight;
-  cx = W / 2;
-  cy = H / 2;
+  class Particle {
+    constructor() { this.reset(true); }
+    reset(init) {
+      this.x = cx + (Math.random() - .5) * W * .18;
+      this.y = cy + (init ? (Math.random() - .5) * H * .6 : H * .25 + Math.random() * H * .15);
+      this.vx = (Math.random() - .5) * 1.4; this.vy = -(Math.random() * 3.5 + 1.2);
+      this.life = 0; this.maxLife = Math.random() * 100 + 60;
+      this.size = Math.random() * 18 + 4; this.bright = Math.random() < .25; this.color = randColor(this.bright);
+      this.wobble = (Math.random() - .5) * .08; this.expand = Math.random() < .5;
+    }
+    update() {
+      this.life++; this.x += this.vx + Math.sin(this.life * .06) * .7; this.y += this.vy; this.vy *= .985; this.vx += this.wobble;
+      this.vx += (cx - this.x) * .0015;
+      if (this.life >= this.maxLife) this.reset(false);
+    }
+    draw() {
+      const t = this.life / this.maxLife, a = t < .2 ? t / .2 : 1 - (t - .2) / .8;
+      const sz = this.expand ? this.size * (1 + t * .5) : this.size * (1 - t * .3);
+      blit(this.color, this.bright, false, this.x, this.y, sz * 2.6, a * .9);
+    }
+  }
+  class Streak {
+    constructor(side) { this.side = side; this.reset(); }
+    reset() {
+      this.x = cx + this.side * (W * .04 + Math.random() * W * .12); this.y = cy + (Math.random() - .5) * H * .22;
+      this.vx = this.side * (Math.random() * 3 + 1.5); this.vy = (Math.random() - .5) * 1.2 - .6;
+      this.life = 0; this.maxLife = Math.random() * 50 + 30; this.size = Math.random() * 10 + 3; this.color = randColor(Math.random() < .3);
+    }
+    update() { this.life++; this.x += this.vx; this.y += this.vy; this.vx *= .96; if (this.life >= this.maxLife) this.reset(); }
+    draw() {
+      const t = this.life / this.maxLife, a = t < .15 ? t / .15 : 1 - (t - .15) / .85;
+      blit(this.color, false, false, this.x, this.y, this.size * (1 - t * .5) * 3.5, a * .8);
+    }
+  }
+  class Spark {
+    constructor() { this.reset(); }
+    reset() {
+      this.x = cx + (Math.random() - .5) * W * .35; this.y = cy + H * .18 + Math.random() * H * .08;
+      this.vx = (Math.random() - .5) * 4; this.vy = Math.random() * -2.5 - .5;
+      this.life = 0; this.maxLife = Math.random() * 30 + 15; this.size = Math.random() * 3 + 1;
+    }
+    update() { this.life++; this.x += this.vx; this.y += this.vy; this.vy += .1; if (this.life >= this.maxLife) this.reset(); }
+    draw() {
+      const t = this.life / this.maxLife, a = t < .2 ? t / .2 : 1 - (t - .2) / .8;
+      ctx.globalAlpha = a * .9; ctx.fillStyle = '#ffc2d4';
+      const r = this.size * (1 - t * .7); ctx.fillRect(this.x - r, this.y - r, r * 2, r * 2);
+    }
+  }
+  class Wisp {
+    constructor() { this.reset(true); }
+    reset(init) {
+      this.x = cx + (Math.random() - .5) * W * .25; this.y = init ? cy - Math.random() * H * .4 : cy - H * .1;
+      this.vx = (Math.random() - .5) * .8; this.vy = -(Math.random() * 1.2 + .4);
+      this.life = 0; this.maxLife = Math.random() * 120 + 80; this.size = Math.random() * 40 + 20;
+    }
+    update() { this.life++; this.x += this.vx + Math.sin(this.life * .03) * .5; this.y += this.vy; this.vy *= .992; if (this.life >= this.maxLife) this.reset(false); }
+    draw() {
+      const t = this.life / this.maxLife, a = t < .1 ? t / .1 : (1 - (t - .1) / .9) * .12;
+      blit([150, 30, 120], false, true, this.x, this.y, this.size * (1 + t * .8), a);
+    }
+  }
+
+  const particles = Array.from({ length: 70 }, () => new Particle());
+  const streaks = Array.from({ length: 18 }, () => { const s = new Streak(Math.random() < .5 ? -1 : 1); s.life = Math.floor(Math.random() * s.maxLife); return s; });
+  const sparks = Array.from({ length: 26 }, () => { const s = new Spark(); s.life = Math.floor(Math.random() * s.maxLife); return s; });
+  const wisps = Array.from({ length: 9 }, () => new Wisp());
+
+  let phase = 0;
+  function orb() {
+    phase += .035;
+    const pulse = .85 + Math.sin(phase) * .15, radius = Math.min(W, H) * .09 * pulse;
+    blit([224, 36, 94], false, true, cx, cy, radius * 5, .16);
+    blit([255, 200, 215], true, false, cx, cy, radius * 1.6, .85);
+  }
+
+  function loop() {
+    if (!run) return;
+    raf = requestAnimationFrame(loop);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = 'rgba(5, 3, 8, .36)';
+    ctx.fillRect(0, 0, W, H);
+    for (const w of wisps) { w.update(); w.draw(); }
+    for (const s of streaks) { s.update(); s.draw(); }
+    for (const p of particles) { p.update(); p.draw(); }
+    for (const s of sparks) { s.update(); s.draw(); }
+    orb();
+    ctx.globalAlpha = 1;
+  }
+  loop();
+  return { stop() { run = false; cancelAnimationFrame(raf); } };
+})();
+
+/* ── brillos titilantes alrededor del título y el botón ── */
+(function () {
+  const box = document.getElementById('glitter');
+  const spots = [[8,14],[18,32],[30,8],[46,20],[62,10],[78,26],[90,12],[12,48],[88,44],[24,62],[72,60],[40,72],[58,80],[10,82],[90,78],[50,50],[34,40],[68,40]];
+  spots.forEach((p, i) => {
+    const t = document.createElement('span');
+    t.className = 'tw' + (i % 5 === 0 ? ' big' : '') + (i % 4 === 3 ? ' cy' : '');
+    const z = i % 5 === 0 ? 34 : (Math.random() * 12 + 10);
+    t.style.setProperty('--z', z + 'px');
+    t.style.left = (p[0] + (Math.random() - .5) * 4) + '%';
+    t.style.top = (p[1] + (Math.random() - .5) * 4) + '%';
+    t.style.setProperty('--d', (Math.random() * 2.2 + 2.2).toFixed(2) + 's');
+    t.style.setProperty('--dl', (Math.random() * 4).toFixed(2) + 's');
+    box.appendChild(t);
+  });
+  const h = document.querySelector('.title');
+  const g = document.createElement('span'); g.className = 'title-glow'; h.appendChild(g);
+})();
+
+/* ── chispas flotantes ── */
+(function () {
+  const box = document.getElementById('sparkles');
+  const glyphs = ['†', '✕', '♡', '⋆', '✦', '✕'];
+  for (let i = 0; i < 14; i++) {
+    const s = document.createElement('span');
+    s.className = 'sp';
+    s.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+    s.style.left = Math.random() * 100 + '%';
+    s.style.fontSize = (Math.random() * 14 + 8).toFixed(0) + 'px';
+    s.style.setProperty('--d', (Math.random() * 16 + 14).toFixed(1) + 's');
+    s.style.setProperty('--x', ((Math.random() - .5) * 140).toFixed(0) + 'px');
+    s.style.setProperty('--o', (Math.random() * .5 + .25).toFixed(2));
+    s.style.animationDelay = '-' + (Math.random() * 28).toFixed(1) + 's';
+    box.appendChild(s);
+  }
+})();
+
+/* ── estela del cursor ── */
+const TRAIL = ['†', '✕', '♡', '⋆'];
+let trailCount = 0, lastTrail = 0;
+function spawnTrail(x, y, big) {
+  if (trailCount >= 18) return;
+  trailCount++;
+  const t = document.createElement('span');
+  t.className = 'trail';
+  t.textContent = TRAIL[Math.floor(Math.random() * TRAIL.length)];
+  t.style.left = x + 'px'; t.style.top = y + 'px';
+  t.style.fontSize = (big ? Math.random() * 14 + 12 : Math.random() * 8 + 8) + 'px';
+  t.style.setProperty('--dx', ((Math.random() - .5) * (big ? 120 : 40)) + 'px');
+  t.style.setProperty('--dy', (big ? (Math.random() - .5) * 120 : Math.random() * 40 + 10) + 'px');
+  document.body.appendChild(t);
+  setTimeout(() => { t.remove(); trailCount--; }, 900);
 }
-resize();
-window.addEventListener('resize', resize);
+window.addEventListener('pointermove', e => {
+  const now = performance.now();
+  if (now - lastTrail < 90) return;
+  lastTrail = now;
+  spawnTrail(e.clientX, e.clientY, false);
+}, { passive: true });
 
-/* ── Colour palette matching the gif ── */
-const COLORS = [
-  [255, 255, 255],   // white core
-  [255, 200, 210],   // pale pink
-  [255, 100, 130],   // rose
-  [220,  40,  70],   // crimson
-  [180,  10,  30],   // deep red
-  [120,   0,  20],   // dark blood
-];
+/* ── la ventana se inclina siguiendo el mouse ── */
+(function () {
+  const wrap = document.getElementById('winWrap');
+  let raf = 0, tx = 0, ty = 0;
+  window.addEventListener('pointermove', e => {
+    tx = (e.clientX / window.innerWidth - .5) * 2;
+    ty = (e.clientY / window.innerHeight - .5) * 2;
+    if (!raf) raf = requestAnimationFrame(() => {
+      raf = 0;
+      wrap.style.setProperty('--ry', (tx * 6).toFixed(2) + 'deg');
+      wrap.style.setProperty('--rx', (-ty * 5).toFixed(2) + 'deg');
+    });
+  }, { passive: true });
+})();
 
-function randColor(bright) {
-  const c = bright
-    ? COLORS[Math.floor(Math.random() * 3)]      // white→pink
-    : COLORS[2 + Math.floor(Math.random() * 4)]; // rose→dark
-  return c;
-}
-
-/* ── Particle class ── */
-class Particle {
-  constructor() { this.reset(true); }
-
-  reset(init) {
-    /* Spawn in a vertical band around centre, biased low */
-    this.x  = cx + (Math.random() - 0.5) * W * 0.18;
-    this.y  = cy + (init ? (Math.random() - 0.5) * H * 0.6 : H * 0.25 + Math.random() * H * 0.15);
-    this.vx = (Math.random() - 0.5) * 1.4;
-    this.vy = -(Math.random() * 3.5 + 1.2);      // rises upward
-    this.life    = 0;
-    this.maxLife = Math.random() * 100 + 60;
-    this.size    = Math.random() * 18 + 4;
-    this.bright  = Math.random() < 0.25;
-    this.color   = randColor(this.bright);
-    this.wobble  = (Math.random() - 0.5) * 0.08;
-    this.expand  = Math.random() < 0.5;           // some particles grow, some shrink
-  }
-
-  update() {
-    this.life++;
-    this.x  += this.vx + Math.sin(this.life * 0.06) * 0.7;
-    this.y  += this.vy;
-    this.vy *= 0.985;                              // slow deceleration
-    this.vx += this.wobble;
-
-    /* Subtle horizontal drift toward centre creating "cross" shape */
-    const pull = (cx - this.x) * 0.0015;
-    this.vx   += pull;
-
-    if (this.life >= this.maxLife) this.reset(false);
-  }
-
-  draw() {
-    const t    = this.life / this.maxLife;
-    const alpha = t < 0.2 ? t / 0.2 : 1 - (t - 0.2) / 0.8;
-    const size  = this.expand
-      ? this.size * (1 + t * 0.5)
-      : this.size * (1 - t * 0.3);
-
-    const [r, g, b] = this.color;
-
-    /* Glow (large, very soft) */
-    const glowR = size * 4;
-    const grd   = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, glowR);
-    grd.addColorStop(0,   `rgba(${r},${g},${b},${alpha * 0.18})`);
-    grd.addColorStop(0.4, `rgba(${r},${g},${b},${alpha * 0.06})`);
-    grd.addColorStop(1,   `rgba(${r},${g},${b},0)`);
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, glowR, 0, Math.PI * 2);
-    ctx.fillStyle = grd;
-    ctx.fill();
-
-    /* Core blob */
-    const brd = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, size);
-    brd.addColorStop(0,   `rgba(255,255,255,${alpha * (this.bright ? 0.95 : 0.5)})`);
-    brd.addColorStop(0.3, `rgba(${r},${g},${b},${alpha * 0.85})`);
-    brd.addColorStop(1,   `rgba(${r},${g},${b},0)`);
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, size, 0, Math.PI * 2);
-    ctx.fillStyle = brd;
-    ctx.fill();
-  }
-}
-
-/* ── Wing / arm streaks (mimic the horizontal "wings" in the gif) ── */
-class Streak {
-  constructor(side) {
-    this.side = side; // -1 left, 1 right
-    this.reset();
-  }
-  reset() {
-    this.x    = cx + this.side * (W * 0.04 + Math.random() * W * 0.12);
-    this.y    = cy + (Math.random() - 0.5) * H * 0.22;
-    this.vx   = this.side * (Math.random() * 3 + 1.5);
-    this.vy   = (Math.random() - 0.5) * 1.2 - 0.6;
-    this.life = 0;
-    this.maxLife = Math.random() * 50 + 30;
-    this.size = Math.random() * 10 + 3;
-    this.color = randColor(Math.random() < 0.3);
-  }
-  update() {
-    this.life++;
-    this.x += this.vx;
-    this.y += this.vy;
-    this.vx *= 0.96;
-    if (this.life >= this.maxLife) this.reset();
-  }
-  draw() {
-    const t     = this.life / this.maxLife;
-    const alpha = t < 0.15 ? t / 0.15 : 1 - (t - 0.15) / 0.85;
-    const sz    = this.size * (1 - t * 0.5);
-    const [r,g,b] = this.color;
-    const grd = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, sz * 3.5);
-    grd.addColorStop(0,   `rgba(${r},${g},${b},${alpha * 0.7})`);
-    grd.addColorStop(0.5, `rgba(${r},${g},${b},${alpha * 0.2})`);
-    grd.addColorStop(1,   `rgba(${r},${g},${b},0)`);
-    ctx.beginPath();
-    ctx.arc(this.x, this.y, sz * 3.5, 0, Math.PI * 2);
-    ctx.fillStyle = grd;
-    ctx.fill();
-  }
-}
-
-/* ── Ground sparks (bottom lightning effect) ── */
-class Spark {
-  constructor() { this.reset(); }
-  reset() {
-    this.x    = cx + (Math.random() - 0.5) * W * 0.35;
-    this.y    = cy + H * 0.18 + Math.random() * H * 0.08;
-    this.vx   = (Math.random() - 0.5) * 4;
-    this.vy   = Math.random() * -2.5 - 0.5;
-    this.life = 0;
-    this.maxLife = Math.random() * 30 + 15;
-    this.size = Math.random() * 3 + 1;
-  }
-  update() { this.life++; this.x+=this.vx; this.y+=this.vy; this.vy+=0.1; if(this.life>=this.maxLife)this.reset(); }
-  draw() {
-    const t=this.life/this.maxLife;
-    const a=t<0.2?t/0.2:1-(t-0.2)/0.8;
-    ctx.beginPath();
-    ctx.arc(this.x,this.y,this.size*(1-t*0.7),0,Math.PI*2);
-    ctx.fillStyle=`rgba(180,${Math.floor(100+Math.random()*80)},255,${a*0.9})`;
-    ctx.fill();
-  }
-}
-
-/* ── Smoke wisps (top) ── */
-class Wisp {
-  constructor() { this.reset(true); }
-  reset(init) {
-    this.x    = cx + (Math.random()-0.5)*W*0.25;
-    this.y    = init ? cy - Math.random()*H*0.4 : cy - H*0.1;
-    this.vx   = (Math.random()-0.5)*0.8;
-    this.vy   = -(Math.random()*1.2+0.4);
-    this.life = 0;
-    this.maxLife = Math.random()*120+80;
-    this.size = Math.random()*40+20;
-  }
-  update() { this.life++; this.x+=this.vx+Math.sin(this.life*0.03)*0.5; this.y+=this.vy; this.vy*=0.992; if(this.life>=this.maxLife)this.reset(false); }
-  draw() {
-    const t=this.life/this.maxLife;
-    const a=t<0.1?t/0.1:(1-(t-0.1)/0.9)*0.12;
-    const sz=this.size*(1+t*0.8);
-    const grd=ctx.createRadialGradient(this.x,this.y,0,this.x,this.y,sz);
-    grd.addColorStop(0,`rgba(120,20,180,${a})`);
-    grd.addColorStop(1,`rgba(40,0,80,0)`);
-    ctx.beginPath(); ctx.arc(this.x,this.y,sz,0,Math.PI*2);
-    ctx.fillStyle=grd; ctx.fill();
-  }
-}
-
-/* ── Instantiate pools ── */
-const PARTICLE_COUNT = 160;
-const STREAK_COUNT   = 40;
-const SPARK_COUNT    = 60;
-const WISP_COUNT     = 18;
-
-const particles = Array.from({length: PARTICLE_COUNT}, () => new Particle());
-const streaks   = Array.from({length: STREAK_COUNT},   () => { const s=new Streak(Math.random()<0.5?-1:1); s.life=Math.floor(Math.random()*s.maxLife); return s; });
-const sparks    = Array.from({length: SPARK_COUNT},    () => { const s=new Spark(); s.life=Math.floor(Math.random()*s.maxLife); return s; });
-const wisps     = Array.from({length: WISP_COUNT},     () => new Wisp());
-
-/* ── Central orb pulse ── */
-let orbPhase = 0;
-
-function drawOrb() {
-  orbPhase += 0.035;
-  const pulse  = 0.85 + Math.sin(orbPhase) * 0.15;
-  const radius = Math.min(W, H) * 0.09 * pulse;
-
-  /* Deep red outer haze */
-  const haze = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius * 5);
-  haze.addColorStop(0,   `rgba(140, 20, 200, 0.12)`);
-  haze.addColorStop(0.4, `rgba(100, 10, 170, 0.06)`);
-  haze.addColorStop(1,   `rgba(60,  5, 120, 0)`);
-  ctx.beginPath(); ctx.arc(cx, cy, radius*5, 0, Math.PI*2);
-  ctx.fillStyle = haze; ctx.fill();
-
-  /* Bright core */
-  const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, radius);
-  core.addColorStop(0,    `rgba(255,255,255, 0.95)`);
-  core.addColorStop(0.25, `rgba(220,180,255, 0.7)`);
-  core.addColorStop(0.6,  `rgba(160, 40, 220, 0.4)`);
-  core.addColorStop(1,    `rgba(100, 10, 160, 0)`);
-  ctx.beginPath(); ctx.arc(cx, cy, radius, 0, Math.PI*2);
-  ctx.fillStyle = core; ctx.fill();
-}
-
-/* ── Main loop ── */
-let frame = 0;
-function loop() {
-  requestAnimationFrame(loop);
-  frame++;
-
-  /* Trail fade — dark red overlay instead of black for ember feel */
-  ctx.fillStyle = 'rgba(2, 0, 6, 0.38)';
-  ctx.fillRect(0, 0, W, H);
-
-  /* Draw layers back→front */
-  wisps.forEach(w => { w.update(); w.draw(); });
-  streaks.forEach(s => { s.update(); s.draw(); });
-  particles.forEach(p => { p.update(); p.draw(); });
-  sparks.forEach(s => { s.update(); s.draw(); });
-  drawOrb();
-}
-loop();
-
-/* ── Stars ── */
-const starsEl = document.getElementById('stars');
-for (let i = 0; i < 80; i++) {
-  const s = document.createElement('div');
-  s.className = 'star';
-  const sz = Math.random()*1.4+0.3;
-  s.style.cssText=`width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--d:${(Math.random()*4+2).toFixed(2)}s;--op:${(Math.random()*0.3+0.04).toFixed(2)};animation-delay:${(Math.random()*6).toFixed(2)}s;`;
-  starsEl.appendChild(s);
-}
-
-/* ── Glitch canvas noise ── */
+/* ── ruido del glitch (a media resolución para que pese menos) ── */
 function initGlitchCanvas() {
   const gc = document.getElementById('glitch-canvas');
-  const gctx = gc.getContext('2d');
-  gc.width = window.innerWidth;
-  gc.height = window.innerHeight;
-
+  const g = gc.getContext('2d');
   let running = false;
-
-  function drawNoise() {
+  function size() { gc.width = Math.ceil(window.innerWidth / 2); gc.height = Math.ceil(window.innerHeight / 2); }
+  size();
+  function draw() {
     if (!running) return;
-    const id = gctx.createImageData(gc.width, gc.height);
-    const data = id.data;
-    for (let i = 0; i < data.length; i += 4) {
-      // Mostly transparent noise, random colored pixels
-      const r = Math.random();
-      if (r < 0.04) {
-        data[i]   = Math.random() < 0.5 ? 255 : 0;   // R
-        data[i+1] = Math.random() < 0.3 ? 255 : 0;   // G
-        data[i+2] = Math.random() < 0.5 ? 255 : 0;   // B
-        data[i+3] = Math.floor(Math.random() * 160 + 60); // A
-      } else {
-        data[i+3] = 0;
+    const id = g.createImageData(gc.width, gc.height), d = id.data;
+    for (let i = 0; i < d.length; i += 4) {
+      if (Math.random() < .035) {
+        d[i] = Math.random() < .5 ? 255 : 0; d[i + 1] = Math.random() < .3 ? 255 : 0; d[i + 2] = Math.random() < .5 ? 255 : 0;
+        d[i + 3] = Math.floor(Math.random() * 160 + 60);
       }
     }
-    gctx.putImageData(id, 0, 0);
-
-    // RGB split effect: draw colored offset rectangles
-    const numBands = Math.floor(Math.random() * 8) + 4;
-    for (let b = 0; b < numBands; b++) {
-      const y = Math.random() * gc.height;
-      const h = Math.random() * 12 + 2;
-      const shift = (Math.random() - 0.5) * 60;
-      const color = Math.random() < 0.33 ? 'rgba(160,0,255,0.15)' :
-                    Math.random() < 0.5  ? 'rgba(0,255,150,0.12)' : 'rgba(60,60,255,0.13)';
-      gctx.fillStyle = color;
-      gctx.fillRect(shift, y, gc.width, h);
+    g.putImageData(id, 0, 0);
+    const n = Math.floor(Math.random() * 8) + 4;
+    for (let b = 0; b < n; b++) {
+      const y = Math.random() * gc.height, h = Math.random() * 6 + 1, sh = (Math.random() - .5) * 30;
+      const r = Math.random();
+      g.fillStyle = r < .33 ? 'rgba(224,36,94,.18)' : r < .66 ? 'rgba(0,240,255,.14)' : 'rgba(255,255,255,.12)';
+      g.fillRect(sh, y, gc.width, h);
     }
-
-    requestAnimationFrame(drawNoise);
+    requestAnimationFrame(draw);
   }
-
   return {
-    start() { running = true; gc.width = window.innerWidth; gc.height = window.innerHeight; drawNoise(); },
-    stop()  { running = false; gctx.clearRect(0, 0, gc.width, gc.height); }
+    start() { running = true; size(); draw(); },
+    stop() { running = false; g.clearRect(0, 0, gc.width, gc.height); }
   };
 }
-
 const glitchEngine = initGlitchCanvas();
 
-/* ── Start ── */
+/* ── entrar ── */
 function startGame() {
-  const bgm    = document.getElementById('bgm');
-  const btn    = document.getElementById('startBtn');
+  const bgm = document.getElementById('bgm');
+  const btn = document.getElementById('startBtn');
   const splash = document.getElementById('splash');
-  const flash  = document.getElementById('flash');
+  const flash = document.getElementById('flash');
   const iframe = document.getElementById('profile-frame');
-  const overlay= document.getElementById('glitch-overlay');
+  const overlay = document.getElementById('glitch-overlay');
 
   btn.disabled = true;
   bgm.volume = 0;
-  bgm.play().catch(()=>{});
+  bgm.play().catch(() => {});
   let vol = 0;
-  const fi = setInterval(()=>{ vol=Math.min(vol+0.03,0.8); bgm.volume=vol; if(vol>=0.8)clearInterval(fi); }, 100);
+  const fi = setInterval(() => { vol = Math.min(vol + .03, .8); bgm.volume = vol; if (vol >= .8) clearInterval(fi); }, 100);
 
-  // 1. Splash exit
-  setTimeout(()=>{
+  /* destello rosa al tocar el botón */
+  for (let i = 0; i < 10; i++) {
+    const r = btn.getBoundingClientRect();
+    spawnTrail(r.left + r.width / 2, r.top + r.height / 2, true);
+  }
+
+  setTimeout(() => {
     splash.classList.add('exit');
 
-    // 2. Start glitch after splash fades
-    setTimeout(()=>{
+    setTimeout(() => {
       overlay.classList.add('active');
       overlay.style.pointerEvents = 'all';
       glitchEngine.start();
+      fire.stop();
+      document.body.style.animation = 'glitchShake .1s steps(1) infinite';
 
-      // Shake the body during glitch
-      document.body.style.animation = 'glitchShake 0.1s steps(1) infinite';
-
-      // 3. Preload iframe silently
       iframe.src = 'pokemon_profile.html';
 
-      // 4. Mid-glitch: flash white/red once at peak intensity
-      setTimeout(()=>{
+      setTimeout(() => {
         flash.style.background = '#fff';
-        flash.style.transition = 'opacity 0.05s';
+        flash.style.transition = 'opacity .05s';
         flash.classList.add('on');
-        setTimeout(()=>{ flash.classList.remove('on'); flash.style.background = '#04000a'; }, 80);
+        setTimeout(() => { flash.classList.remove('on'); flash.style.background = '#04000a'; }, 80);
       }, 550);
 
-      // 5. End glitch, reveal profile
-      setTimeout(()=>{
+      setTimeout(() => {
         glitchEngine.stop();
         document.body.style.animation = '';
-
-        // Final flash to black, then fade in profile
-        flash.style.transition = 'opacity 0.1s';
+        flash.style.transition = 'opacity .1s';
         flash.classList.add('on');
-
-        setTimeout(()=>{
+        setTimeout(() => {
           overlay.classList.remove('active');
           overlay.style.pointerEvents = 'none';
           iframe.classList.add('visible');
-          setTimeout(()=>{ flash.classList.remove('on'); }, 150);
+          setTimeout(() => { flash.classList.remove('on'); }, 150);
         }, 120);
-
       }, 1050);
 
     }, 700);
   }, 350);
 }
 
-document.addEventListener('keydown', e=>{
-  if((e.code==='Enter'||e.code==='Space')&&!document.getElementById('startBtn').disabled){
+document.addEventListener('keydown', e => {
+  if ((e.code === 'Enter' || e.code === 'Space') && !document.getElementById('startBtn').disabled) {
     e.preventDefault(); startGame();
   }
 });
