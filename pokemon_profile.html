@@ -1085,9 +1085,9 @@ const V2 = {
   music:  ['assets/music_v2.mp3', ...names(['music_v2', 'music2', 'musicv2', 'music_2', 'music-v2', 'song_v2', 'song2', 'die4u', 'Die4u', 'v2'], ['mp3', 'ogg', 'wav', 'm4a'])],
   avatar: ['assets/avatar_v2.png', ...names(['avatar_v2', 'avatar2', 'avatarv2', 'avatar_2', 'avatar-v2', 'v2'], ['png', 'jpg', 'jpeg', 'gif', 'webp'])],
   cover:  ['assets/cover_v2.png', ...names(['cover_v2', 'cover2', 'coverv2', 'cover_2', 'cover-v2'], ['png', 'jpg', 'jpeg', 'gif', 'webp'])],
-  song:   'die4u - Bring Me the Horizon',   // nombre que sale en el reproductor (V2)
+  song:   'Price to play - STAIND',   // nombre que sale en el reproductor (V2)
   quote:  { text: 'Let me see my halo', die: 'halo', heart: true },
-  scribble: '— DIE4U ✕',
+  scribble: '— PTP ✕',
   caption: 'lala ♡',
   s3: { icon: '☁', label: 'Blissfull' },
   s1: 'The O.G',
@@ -1096,7 +1096,7 @@ const V2 = {
 const V1 = {
   avatar: ['assets/avatar.png'],
   cover:  ['assets/cover.png'],
-  song:   'May These Noises Startle You in Your Sleep Tonight - Pierce the Veil',        // nombre que sale en el reproductor (V1)
+  song:   'Hell Above - Pierce the Veil',        // nombre que sale en el reproductor (V1)
   quote:  { text: 'Love your hate', die: 'hate', heart: false },
   scribble: '— Misseria Cantare ✕',
   caption: 'chocolata ♡',
@@ -1339,7 +1339,7 @@ function runBoot() {
   return new Promise(done => {
     const el = document.getElementById('boot'), lines = document.getElementById('boot-lines');
     const fill = document.getElementById('boot-fill'), pct = document.getElementById('boot-pct');
-    const L = ['booting V2.0 ...', 'loading memories ........ ok', 'swapping heart.exe ...... ok', 'syncing die4u ........... ok', 'color.mode = blue ....... ok', 'all systems feel something \u2661'];
+    const L = ['booting V2.0 ...', 'loading memories ........ ok', 'swapping heart.exe ...... ok', 'syncing PTP ........... ok', 'color.mode = blue ....... ok', 'all systems feel something \u2661'];
     lines.innerHTML = ''; fill.style.width = '0%'; pct.textContent = '0%';
     el.classList.remove('out'); el.classList.add('on');
     let shown = 0, skip = false, ended = false;
