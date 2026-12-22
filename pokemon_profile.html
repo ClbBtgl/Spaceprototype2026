@@ -46,11 +46,14 @@
     min-height: 100vh;
     padding: 40px 20px 110px;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     overflow-x: hidden;
     cursor: default;
   }
+  button { font: inherit; color: inherit; }
+  :focus-visible { outline: 2px dashed var(--rose); outline-offset: 3px; }
 
   /* ───────── FONDO ───────── */
   .aurora { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
@@ -128,6 +131,12 @@
     pointer-events: none;
   }
 
+  /* brillo que late con el bajo: solo cambia opacity/transform (barato) */
+  .pulse {
+    position: absolute; inset: -1px; z-index: -1; border-radius: 23px; pointer-events: none; opacity: 0;
+    box-shadow: 0 0 0 1px rgba(var(--ro), .9), 0 0 34px rgba(var(--ro), .6), 0 0 120px rgba(var(--ac), .7);
+  }
+
   .checker {
     height: 12px; border-radius: 22px 22px 0 0;
     background: repeating-conic-gradient(#f2eaee 0 25%, #0a060a 0 50%) 0 0 / 24px 24px;
@@ -193,6 +202,33 @@
   @keyframes gloss { 0% { transform: translateX(-110%); } 55%, 100% { transform: translateX(110%); } }
   .photo-fallback { display: none; position: absolute; inset: 0; align-items: center; justify-content: center; font-size: 64px; color: rgba(var(--li), .5); }
   .caption { flex: 1; display: flex; align-items: center; justify-content: center; font-family: 'Rock Salt', cursive; font-weight: 400; font-size: 17px; color: var(--ink0); }
+
+  /* la polaroid se gira: foto por delante, ficha por detrás */
+  .flip {
+    position: absolute; inset: 0; cursor: pointer; border-radius: 3px; -webkit-tap-highlight-color: transparent;
+    transform: perspective(900px) rotateY(0deg); transform-style: preserve-3d;
+    transition: transform .95s cubic-bezier(.3, 1.35, .5, 1);
+  }
+  .flip:hover { transform: perspective(900px) rotateY(-14deg); }
+  .flip.on { transform: perspective(900px) rotateY(180deg); }
+  .flip.on:hover { transform: perspective(900px) rotateY(172deg); }
+  .flip .polaroid { -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+  .flip-hint { position: absolute; right: 9px; bottom: 5px; font-size: 15px; line-height: 1; color: var(--ink2); opacity: .55; transition: transform .5s, opacity .2s; }
+  .flip:hover .flip-hint { transform: rotate(180deg); opacity: 1; }
+
+  .polaroid.back {
+    transform: rotateY(180deg); padding: 22px 16px 12px; color: var(--ink0);
+    background: repeating-linear-gradient(transparent 0 7px, rgba(var(--ru), .07) 7px 8px), linear-gradient(160deg, var(--pp1), var(--pp2));
+  }
+  .id-head { display: flex; align-items: baseline; justify-content: space-between; padding-bottom: 6px; border-bottom: 2px dashed rgba(var(--ik), .3); font-family: 'Rock Salt', cursive; font-size: 14px; line-height: 1.5; color: var(--ink1); }
+  .id-head span { color: var(--ink2); font-size: 12px; }
+  .id-rows { flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; }
+  .id-row { display: flex; align-items: baseline; gap: 8px; opacity: 0; transform: translateX(-12px); }
+  .id-row dt { width: var(--dt, 46px); flex-shrink: 0; font-family: 'Caveat', cursive; font-weight: 700; font-size: 17px; line-height: 1; color: var(--ink2); }
+  .id-row dd { flex: 1; min-width: 0; font-weight: 600; font-style: italic; font-size: 16px; line-height: 1.05; overflow-wrap: anywhere; }
+  .flip.on .id-row { opacity: 1; transform: none; transition: opacity .4s, transform .5s cubic-bezier(.16, 1, .3, 1); transition-delay: calc(.4s + var(--i) * .1s); }
+  .id-code { height: 24px; background: repeating-linear-gradient(90deg, var(--ink0) 0 2px, transparent 2px 4px, var(--ink0) 4px 5px, transparent 5px 9px, var(--ink0) 9px 12px, transparent 12px 14px); }
+  .id-num { margin-top: 3px; text-align: center; font-weight: 600; font-size: 12px; line-height: 1; letter-spacing: 4px; }
 
   .tape {
     position: absolute; top: -14px; left: 50%; width: 92px; height: 28px; z-index: 3;
@@ -286,6 +322,13 @@
     font-style: italic; font-size: 16px; color: var(--rose);
     padding: 1px 10px; border: 1px dashed rgba(var(--ro), .6); border-radius: 999px;
   }
+  .fp-wall {
+    flex-shrink: 0; margin-top: 12px; padding: 9px 14px; cursor: pointer;
+    border: 1px dashed rgba(var(--ro), .6); border-radius: 12px; background: rgba(var(--ac), .12);
+    color: var(--lilac); font-style: italic; font-size: 17px; transition: background .2s;
+  }
+  .fp-wall:hover { background: rgba(var(--ac), .3); }
+  .fp-error { font-style: italic; font-size: 17px; color: rgba(var(--li), .7); }
   .fp-close {
     margin-left: auto; width: 32px; height: 32px; border-radius: 50%; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
@@ -303,7 +346,7 @@
   }
 
   .friend-item {
-    display: flex; align-items: center; gap: 12px; flex-shrink: 0;
+    display: flex; align-items: center; gap: 12px; flex-shrink: 0; text-align: left;
     padding: 9px 14px 9px 10px;
     border-radius: 14px;
     background: rgba(255, 255, 255, .06);
@@ -330,6 +373,7 @@
     background: var(--plum);
   }
   .friend-info { flex: 1; min-width: 0; }
+  .friend-name, .friend-status { display: block; }
   .friend-name { font-weight: 600; font-size: 18px; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .friend-status { font-family: 'Caveat', cursive; font-size: 18px; color: var(--rose); line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .friend-online { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
@@ -366,7 +410,8 @@
   }
   @keyframes wordIn { to { opacity: 1; transform: none; } }
   .quote .w.hrt { color: var(--rose); text-shadow: 0 0 22px rgba(var(--ro), .8); animation: wordIn .9s cubic-bezier(.16, 1, .3, 1) forwards, beat 1.3s ease-in-out 1.6s infinite; animation-delay: calc(.55s + var(--i) * .13s), 1.6s; }
-  .quote .w.die { color: var(--rose); text-shadow: 0 0 22px rgba(var(--ro), .75); animation: wordIn .9s cubic-bezier(.16, 1, .3, 1) forwards, dieFlicker 5s 3s steps(1) infinite; animation-delay: calc(.55s + var(--i) * .13s), 0s; }
+  /* el 2º retraso (3s) deja que la palabra entre con las demás antes de parpadear */
+  .quote .w.die { color: var(--rose); text-shadow: 0 0 22px rgba(var(--ro), .75); animation: wordIn .9s cubic-bezier(.16, 1, .3, 1) forwards, dieFlicker 5s 3s steps(1) infinite; animation-delay: calc(.55s + var(--i) * .13s), 3s; }
   @keyframes dieFlicker { 0%, 92%, 96% { opacity: 1; } 94%, 98% { opacity: .15; transform: translateX(-2px); } }
 
   .scribble { margin-top: 10px; font-family: 'Rock Salt', cursive; font-size: 15px; color: var(--rose); opacity: .85; transform: rotate(-2deg); }
@@ -399,6 +444,11 @@
   .sticker:active { transform: rotate(var(--tilt)) scale(.92); }
   @keyframes bob    { to { transform: rotate(var(--tilt)) translateY(-7px); } }
   @keyframes wiggle { 0%, 100% { transform: rotate(calc(var(--tilt) - 4deg)) scale(1.07); } 50% { transform: rotate(calc(var(--tilt) + 4deg)) scale(1.07); } }
+  .s5 { --tilt: -2.5deg; --bt: 2.6s; background: linear-gradient(135deg, var(--b3), var(--orchid)); }
+  .crazy { display: block; width: 30px; height: 30px; overflow: visible; animation: crazyTwitch 3.2s steps(1) infinite; }
+  .crazy .eye { transform-origin: 10px 12px; animation: spin 1.6s linear infinite; }
+  .sticker:hover .crazy .eye { animation-duration: .4s; }
+  @keyframes crazyTwitch { 0%, 84%, 100% { transform: none; } 87% { transform: rotate(-14deg) scale(1.12); } 91% { transform: rotate(12deg) scale(.94); } 95% { transform: rotate(-7deg) scale(1.08); } }
   .s1 { --tilt: -3deg; --bt: 3.2s; background: linear-gradient(135deg, #151015, #3a3040); }
   .s2 { --tilt: 2.5deg; --bt: 3.8s; background: linear-gradient(135deg, var(--s2a), var(--s2b)); }
   .s3 { --tilt: -1.5deg; --bt: 4.4s; background: linear-gradient(135deg, var(--s3a), var(--s3b)); }
@@ -418,6 +468,51 @@
   .marquee-track span { font-style: italic; font-size: 20px; color: rgba(var(--li), .8); white-space: nowrap; padding-right: 26px; }
   .marquee-track em { color: var(--rose); font-style: normal; padding: 0 4px; }
   @keyframes scroll { to { transform: translateX(-50%); } }
+
+  /* ───────── MURO DE DEDICATORIAS ───────── */
+  .wall { position: relative; z-index: 2; width: min(960px, 100%); margin-top: 60px; scroll-margin-top: 24px; }
+  .wall[hidden] { display: none; }
+  .wall-head { display: flex; align-items: center; gap: 16px; font-family: 'Rock Salt', cursive; font-weight: 400; font-size: 26px; color: var(--lilac); }
+  .wall-head::before, .wall-head::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, var(--line), transparent); }
+  .wall-head::before { transform: scaleX(-1); }
+  .wall-sub { margin-top: 4px; text-align: center; font-style: italic; font-size: 18px; color: rgba(var(--li), .7); }
+  .wall-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 36px 22px; margin-top: 36px; }
+
+  .note {
+    position: relative; display: flex; flex-direction: column; align-items: center; min-width: 0;
+    padding: 24px 16px 18px; border: 0; border-radius: 3px; cursor: pointer; text-align: center;
+    background: linear-gradient(160deg, var(--pp1), var(--pp2)); color: var(--ink0);
+    box-shadow: 0 12px 26px rgba(0, 0, 0, .5);
+    opacity: 0; transform: translateY(40px) rotate(calc(var(--r) * 3));
+    transition: opacity .5s ease, transform .6s cubic-bezier(.16, 1, .3, 1), box-shadow .25s;
+    transition-delay: calc(var(--c) * 70ms);
+  }
+  .note.in { opacity: 1; transform: rotate(var(--r)); }
+  .note.done { transition-delay: 0s; }
+  .note.in:hover, .note.in:focus-visible { transform: translateY(-6px) rotate(0deg) scale(1.05); z-index: 2; box-shadow: 0 18px 38px rgba(0, 0, 0, .6), 0 0 34px rgba(var(--ro), .45); }
+  .note.in:active { transform: scale(.97); }
+  .note::before {
+    content: ''; position: absolute; top: -11px; left: 50%; width: 70px; height: 22px;
+    transform: translateX(-50%) rotate(calc(var(--r) * -2));
+    background: repeating-linear-gradient(45deg, rgba(10, 6, 10, .9) 0 7px, rgba(var(--ac), .85) 7px 14px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, .35);
+  }
+  .note.dark { background: linear-gradient(160deg, var(--ink1), var(--ink0)); color: var(--bone); }
+  .note-av {
+    width: 68px; height: 68px; border-radius: 50%; overflow: hidden; flex-shrink: 0; position: relative;
+    display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(135deg, var(--s2a), var(--s2b)); color: #fff;
+    font-family: 'Rock Salt', cursive; font-size: 24px;
+    border: 3px solid #fff; box-shadow: 0 0 0 2px var(--orchid);
+  }
+  .note-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .note-name { max-width: 100%; margin-top: 10px; font-family: 'Caveat', cursive; font-weight: 700; font-size: 27px; line-height: 1.1; overflow-wrap: anywhere; }
+  .note-alias { font-style: italic; font-weight: 600; font-size: 16px; line-height: 1.15; color: var(--ink2); }
+  .note.dark .note-alias { color: var(--rose); }
+  .note-text {
+    margin-top: 8px; font-size: 16px; font-weight: 600; line-height: 1.25; overflow-wrap: anywhere;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;
+  }
 
   /* ───────── CARTA / DEDICATORIA ───────── */
   #dedi-overlay {
@@ -452,11 +547,12 @@
     background: var(--plum); display: flex; align-items: center; justify-content: center;
   }
   .dedi-avatar-frame img { width: 100%; height: 100%; object-fit: cover; }
-  .dedi-fallback { display: none; align-items: center; justify-content: center; width: 100%; height: 100%; color: var(--lilac); font-size: 26px; }
+  .dedi-fallback { display: none; align-items: center; justify-content: center; width: 100%; height: 100%; color: var(--lilac); font-family: 'Rock Salt', cursive; font-size: 22px; }
   .dedi-id { flex: 1; min-width: 0; }
   .dedi-name { font-family: 'Pinyon Script', cursive; font-size: 40px; line-height: 1; color: var(--ink1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .dedi-alias { font-family: 'Caveat', cursive; font-size: 22px; line-height: 1.05; color: var(--ink2); overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .dedi-close {
+    border: 0;
     width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0; cursor: pointer;
     display: flex; align-items: center; justify-content: center;
     background: rgba(var(--ik), .1); color: var(--ink1); transition: transform .3s, background .2s;
@@ -465,8 +561,21 @@
   .dedi-close svg { width: 14px; height: 14px; }
 
   .dedi-body { padding: 4px 28px 34px; overflow-y: auto; flex: 1; }
-  .dedi-label { font-family: 'Caveat', cursive; font-size: 22px; color: var(--ink2); margin-bottom: 4px; }
+  .dedi-body.typing { cursor: pointer; }
+  .dedi-label { height: 24px; font-family: 'Caveat', cursive; font-size: 19px; line-height: 24px; color: var(--ink2); margin-bottom: 4px; opacity: 0; transition: opacity .3s; }
+  .dedi-body.typing .dedi-label { opacity: .85; }
   #dedi-text { font-size: 20px; line-height: 32px; font-weight: 600; color: var(--ink0); white-space: pre-wrap; }
+  /* cada letra aparece como tinta fresca: brilla y se seca */
+  #dedi-text .ch { opacity: 0; }
+  #dedi-text .ch.on { opacity: 1; animation: inkDry .9s ease-out; }
+  @keyframes inkDry {
+    0%   { opacity: 0; color: var(--orchid); text-shadow: 0 0 14px var(--rose); }
+    25%  { opacity: 1; color: var(--orchid); text-shadow: 0 0 10px var(--rose); }
+    100% { opacity: 1; color: var(--ink0); text-shadow: 0 0 0 transparent; }
+  }
+  #dedi-text .ch.pen { position: relative; }
+  #dedi-text .ch.pen::after { content: '✦'; position: absolute; left: 100%; top: -.55em; font-size: 15px; line-height: 1; color: var(--orchid); text-shadow: 0 0 10px var(--rose); pointer-events: none; }
+  .dedi-body.typing #dedi-text::after { display: none; }
   #dedi-text::after {
     content: ''; display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: text-bottom;
     background: var(--orchid); animation: caret .9s steps(1) infinite;
@@ -525,7 +634,7 @@
   #now-playing:hover .nw-art { animation-play-state: paused; }
   .nw-art img { width: 100%; height: 100%; object-fit: cover; }
   .nw-art-fallback { font-size: 18px; color: var(--lilac); }
-  .nw-text { display: flex; flex-direction: column; min-width: 0; width: 190px; }
+  .nw-text { --tw: 190px; display: flex; flex-direction: column; min-width: 0; width: var(--tw); }
   .nw-label { display: flex; align-items: center; gap: 7px; font-family: 'Caveat', cursive; font-size: 17px; color: var(--rose); line-height: 1; }
   .nw-bars { display: flex; align-items: flex-end; gap: 2px; height: 14px; }
   .nw-bar { width: 3px; height: 3px; border-radius: 2px; background: linear-gradient(to top, var(--orchid), var(--rose)); transition: height .09s linear; }
@@ -630,8 +739,26 @@
   html.modal-open .blob, html.modal-open .sp, html.modal-open .marquee-track, html.modal-open .sticker,
   html.modal-open .polaroid-wrap, html.modal-open .orbiter, html.modal-open .quote::before { animation-play-state: paused; }
 
+  /* modo compacto (móvil, o al bajar por la página): botón redondo que no tapa el contenido */
+  .v2-mini { display: none; }
+  html.mini .v2-btn { width: 58px; height: 58px; padding: 0; justify-content: center; }
+  html.mini .v2-mini { display: block; }
+  html.mini .v2-label, html.mini .v2-arrow, html.mini .v2-ico, html.mini .v2-ring.r2 { display: none; }
+  html.mini .v2-badge { top: -9px; right: -14px; padding: 1px 6px; font-size: 10px; letter-spacing: 1px; }
+  html.mini .v2-ring { animation-name: v2RingMini; }
+  @keyframes v2RingMini { 0% { transform: scale(1); opacity: .9; } 100% { transform: scale(1.4); opacity: 0; } }
+
+  @media (min-width: 641px) {
+    /* el reproductor se encoge a disco + botón y se abre al pasar el mouse */
+    .nw-text { transition: margin-left .4s cubic-bezier(.16, 1, .3, 1), opacity .25s, visibility .25s; }
+    html.mini #now-playing:not(:hover) .nw-text { margin-left: calc(-12px - var(--tw)); opacity: 0; visibility: hidden; }
+  }
   @media (max-width: 640px) {
-    .v2-btn { left: 50%; bottom: 92px; margin-left: 0; translate: -50% 0; font-size: 14px; padding: 13px 22px 13px 16px; }
+    .v2-btn { left: 14px; bottom: 16px; }
+    #now-playing { left: 88px; right: 12px; bottom: 14px; }
+    #now-playing .nw-text { flex: 1; width: auto; }
+    .wall-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; }
+    .note { padding: 22px 10px 14px; }
   }
 
   /* ───────── LLUVIA + BOOT (V2.0) ───────── */
@@ -668,14 +795,14 @@
 
   /* ───────── RESPONSIVE ───────── */
   @media (max-width: 820px) {
-    body { align-items: flex-start; padding-top: 24px; }
+    body { padding-top: 24px; justify-content: flex-start; }
     .layout { grid-template-columns: 1fr; }
     .side { border-right: 0; border-bottom: 1px solid var(--line); }
     .friends-panel { border-radius: 0; }
     .main { padding: 34px 24px 0; }
     .marquee { margin: 30px -24px 0; border-radius: 0 0 22px 22px; }
     .quote::before { font-size: 140px; top: -22px; }
-    .nw-text { width: 150px; }
+    .nw-text { --tw: 150px; }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -687,7 +814,7 @@
 <body>
 
 <!-- Fondo -->
-<div class="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
+<div class="aurora" id="aurora"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div></div>
 <div id="sparkles"></div>
 <canvas id="rain"></canvas>
 
@@ -705,14 +832,14 @@
       <div class="dedi-name" id="dedi-name"></div>
       <div class="dedi-alias" id="dedi-alias"></div>
     </div>
-    <div class="dedi-close" onclick="closeDedicatoria()" role="button" aria-label="Cerrar">
+    <button type="button" class="dedi-close" id="dedi-close" onclick="closeDedicatoria()" aria-label="Cerrar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
         <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
       </svg>
-    </div>
+    </button>
   </div>
-  <div class="dedi-body">
-    <div class="dedi-label"></div>
+  <div class="dedi-body" id="dedi-body">
+    <div class="dedi-label" aria-hidden="true">toca para leer todo ♡</div>
     <div id="dedi-text"></div>
   </div>
   <div class="dedi-foot">
@@ -734,6 +861,7 @@
 
 <!-- Ventana principal -->
 <main class="window">
+  <div class="pulse" id="pulse"></div>
   <div class="checker"></div>
   <div class="titlebar">
     <div class="dots"><i></i><i></i><i></i></div>
@@ -749,14 +877,24 @@
         <div class="orbiter" style="--s:9s"><span style="transform:translate(-50%,-50%) translateX(150px)">✦</span></div>
         <div class="orbiter" style="--s:14s;animation-direction:reverse"><span style="transform:translate(-50%,-50%) translateY(-185px);font-size:14px">✧</span></div>
         <div class="orbiter" style="--s:11s"><span style="transform:translate(-50%,-50%) translateY(175px) translateX(-40px);font-size:12px;color:var(--rose)">♡</span></div>
-        <div class="tape"></div>
+        <div class="flip" id="flip" role="button" tabindex="0" aria-pressed="false" aria-label="Girar la foto para ver la ficha">
         <div class="polaroid">
+          <div class="tape"></div>
           <div class="photo">
             <img id="avatar-img" src="assets/avatar.png" alt=""
                  onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
             <div class="photo-fallback" id="avatar-fallback">♡</div>
           </div>
           <div class="caption" id="caption">chocolata ♡</div>
+          <span class="flip-hint" aria-hidden="true">↻</span>
+        </div>
+        <div class="polaroid back" id="flip-back" aria-hidden="true">
+          <div class="tape"></div>
+          <div class="id-head">id card <span id="id-ver">V1.0</span></div>
+          <dl class="id-rows" id="id-rows"></dl>
+          <div class="id-code" aria-hidden="true"></div>
+          <div class="id-num">291296788</div>
+        </div>
         </div>
       </div>
 
@@ -777,10 +915,11 @@
         <div class="fp-head">
           <span class="fp-title">friends</span>
           <span class="fp-count" id="fp-count"></span>
-          <div class="fp-close" role="button" tabindex="0" aria-label="Cerrar amigos" onclick="toggleFriends()">✕</div>
+          <button type="button" class="fp-close" id="fp-close" aria-label="Cerrar amigos" onclick="toggleFriends()">✕</button>
         </div>
         <div class="fp-note">Dedicatorias ♡</div>
         <div class="friends-inner" id="friends-inner"></div>
+        <button type="button" class="fp-wall" id="fp-wall" onclick="goToWall()" hidden>ver el muro completo ↓</button>
       </div>
     </aside>
 
@@ -798,6 +937,12 @@
         <div class="sticker s2"><i>†</i>Shitposter</div>
         <div class="sticker s3"><i id="s3-ico">☠</i><span class="lbl" id="s3-lbl">Alcoholic</span></div>
         <div class="sticker s4"><i>♛</i><span class="lbl" id="s4-lbl">Second City Saint</span></div>
+        <div class="sticker s5"><i aria-hidden="true"><svg class="crazy" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="16" cy="16" r="14.5"/>
+          <path class="eye" stroke-width="1.5" d="M10 12a1 1 0 0 1 2 0a2 2 0 0 1-4 0a3 3 0 0 1 6 0a4 4 0 0 1-8 0"/>
+          <path d="M19.5 9.5l5 5m0-5l-5 5"/>
+          <path d="M8 22.5l2.7-2.5 2.7 3.5 2.7-3.5 2.7 3.5 2.7-3.5 2.5 2.5"/>
+        </svg></i>Schizophrenic</div>
       </div>
 
       <div class="marquee" aria-hidden="true">
@@ -807,11 +952,18 @@
   </div>
 </main>
 
+<!-- Muro: se llena solo con todas las dedicatorias de friends.json -->
+<section class="wall" id="muro" aria-labelledby="muro-title" hidden>
+  <h2 class="wall-head" id="muro-title">el muro</h2>
+  <p class="wall-sub"><span id="wall-count"></span> dedicatorias · toca una para leerla ♡</p>
+  <div class="wall-grid" id="wall-grid"></div>
+</section>
 
 <!-- Botón V2.0 + capa de glitch -->
 <button class="v2-btn" id="v2-btn" onclick="switchVersion()" aria-label="Activar V2.0">
   <span class="v2-ring"></span><span class="v2-ring r2"></span>
   <span class="v2-badge">NEW</span>
+  <span class="v2-mini" id="v2-mini" aria-hidden="true">V2</span>
   <i class="v2-ico">⚡</i>
   <span class="v2-label" id="v2-label" data-text="activar V2.0">activar V2.0</span>
   <i class="v2-arrow">›››</i>
@@ -857,15 +1009,13 @@
 </div>
 
 <script>
-/* ══════════ DATOS (edita aquí) ══════════ */
-const FRIENDS = [
-  { name: "Danibanmode", status: "Mi bebote", online: true, avatar: 'assets/friends/1.png', dedi: 0 },
-  { name: "IMissRight",  status: "Amigovia",  online: true, avatar: 'assets/friends/2.png', dedi: 1 },
-  { name: "Dazai",  status: "The emo",  online: true, avatar: 'assets/friends/3.png', dedi:  3},
-  { name: "GEAR",  status: "Zzz piecezzz",  online: true, avatar: 'assets/friends/4.png', dedi:  4},
-  { name: "LUIS",  status: "Hermanito",  online: true, avatar: 'assets/friends/5.png', dedi:  5},
-  // { name: "Neaxgear", status: "weko", online: true, avatar: 'assets/friends/3.png', dedi: 2 },
-];
+/* ══════════ AMIGOS Y DEDICATORIAS ══════════
+   Todo se edita en friends.json. Campos opcionales:
+     "destacado": true   → también sale en el panel "Friends"
+     "nick": "..."       → nombre que se muestra en ese panel
+     "online": false     → punto gris en ese panel
+     "oculto": true      → no se muestra en ningún lado                */
+const REDUCED = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ══════════ FRASE: palabra por palabra ══════════ */
 function buildQuote(text, dieWord, heart) {
@@ -946,9 +1096,20 @@ document.querySelectorAll('.sticker').forEach(el =>
 
 /* ══════════ DEDICATORIAS (friends.json) ══════════ */
 let dedicatorias = [];
-fetch('friends.json').then(r => r.json()).then(d => { dedicatorias = d; }).catch(() => { dedicatorias = []; });
+fetch('friends.json')
+  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+  .then(d => { dedicatorias = d; buildFriends(); buildWall(); })
+  .catch(err => {
+    console.error('No pude cargar friends.json (¿abriste el archivo sin servidor, o falta una coma?):', err);
+    const p = document.createElement('p');
+    p.className = 'fp-error'; p.textContent = 'no se pudieron cargar las dedicatorias :(';
+    document.getElementById('friends-inner').appendChild(p);
+  });
 
-let currentDediIndex = null;
+/* inicial para quien todavía no tiene avatar */
+const initialOf = f => (Array.from((f.nombre || '').trim())[0] || '♡').toUpperCase();
+
+let currentDediIndex = null, dediReturnFocus = null, finishTyping = () => {};
 
 function openDedicatoria(index) {
   const friend = dedicatorias[index];
@@ -962,10 +1123,12 @@ function openDedicatoria(index) {
   const fallback = document.getElementById('dedi-avatar-fallback');
   const textEl = document.getElementById('dedi-text');
 
+  const noAvatar = () => { avatarImg.style.display = 'none'; fallback.style.display = 'flex'; };
+  fallback.textContent = initialOf(friend);
   avatarImg.style.display = '';
   fallback.style.display = 'none';
-  avatarImg.src = friend.avatar || '';
-  avatarImg.onerror = function () { this.style.display = 'none'; fallback.style.display = 'flex'; };
+  avatarImg.onerror = noAvatar;
+  if (friend.avatar) avatarImg.src = friend.avatar; else noAvatar();
 
   document.getElementById('dedi-name').textContent = friend.nombre || '';
   document.getElementById('dedi-alias').textContent = friend.alias || '';
@@ -988,11 +1151,6 @@ function openDedicatoria(index) {
 
   const full = friend.dedicatoria || '';
 
-  /* reservar el alto final para que la carta no crezca mientras se escribe */
-  textEl.style.minHeight = '';
-  textEl.textContent = full;
-  textEl.style.minHeight = textEl.scrollHeight + 'px';
-  textEl.textContent = '';
 
   overlay.classList.add('show');
   modal.classList.add('show');
@@ -1000,13 +1158,63 @@ function openDedicatoria(index) {
   document.documentElement.classList.add('modal-open');
   if (window.__rainPause) window.__rainPause(true);
 
-  let i = 0;
+  dediReturnFocus = document.activeElement;
+  document.getElementById('dedi-close').focus({ preventScroll: true });
+
+  /* se escribe a mano, con pausas en comas y puntos; un toque la muestra entera */
+  const MS_LETRA = 45;          /* velocidad: más alto = más lento */
+  const MAX_SEG = 28;           /* las cartas muy largas aceleran para no pasar de aquí */
+  const body = document.getElementById('dedi-body');
+  const chars = Array.from(full);
+  body.scrollTop = 0;
   clearInterval(window.__dediTyper);
+  finishTyping = () => {
+    clearInterval(window.__dediTyper);
+    textEl.textContent = full;
+    body.classList.remove('typing');
+    finishTyping = () => {};
+  };
+  if (REDUCED || !chars.length) { finishTyping(); return; }
+
+  /* todas las letras ya ocupan su sitio (invisibles): el texto no salta de línea al escribirse */
+  textEl.textContent = '';
+  const spans = chars.map(c => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; return s; });
+  textEl.append(...spans);
+  let total = 0;
+  const at = chars.map((c, i) => {
+    const t = total;
+    const pausa = chars[i + 1] === c ? 0 : /[.!?…]/.test(c) ? 8 : /[,;:\n]/.test(c) ? 4 : 0;   /* "..." no frena en cada punto */
+    total += 1 + pausa;
+    return t;
+  });
+  const unit = Math.min(MS_LETRA, MAX_SEG * 1000 / total), t0 = performance.now() + 450;   /* espera a que la carta aterrice */
+
+  body.classList.add('typing');
+  dediFollow = true;
+  let n = 0, nextScroll = 0;
   window.__dediTyper = setInterval(() => {
-    if (i >= full.length || currentDediIndex !== index) { clearInterval(window.__dediTyper); return; }
-    textEl.textContent += full.charAt(i++);
-  }, 18);
+    const now = (performance.now() - t0) / unit;
+    const from = n;
+    while (n < spans.length && at[n] <= now) spans[n++].classList.add('on');
+    if (n === from) return;
+    if (from) spans[from - 1].classList.remove('pen');
+    const pen = spans[n - 1];
+    pen.classList.add('pen');
+    /* la carta baja sola siguiendo la escritura (salvo que la muevas tú) */
+    if (dediFollow && performance.now() > nextScroll) {
+      const over = pen.getBoundingClientRect().bottom - body.getBoundingClientRect().bottom + 40;
+      if (over > 0) { body.scrollBy({ top: over + 64, behavior: 'smooth' }); nextScroll = performance.now() + 500; }
+    }
+    if (n >= spans.length) {
+      clearInterval(window.__dediTyper);
+      window.__dediTyper = setTimeout(() => finishTyping(), 1000);   /* deja secar la última letra */
+    }
+  }, 30);
 }
+let dediFollow = true;
+['wheel', 'touchmove', 'pointerdown'].forEach(ev =>
+  document.getElementById('dedi-body').addEventListener(ev, () => { dediFollow = false; }, { passive: true }));
+document.getElementById('dedi-body').addEventListener('click', () => finishTyping());
 
 function closeDedicatoria() {
   document.getElementById('dedi-overlay').classList.remove('show');
@@ -1016,29 +1224,108 @@ function closeDedicatoria() {
   if (window.__rainPause) window.__rainPause(false);
   currentDediIndex = null;
   clearInterval(window.__dediTyper);
+  finishTyping = () => {};
+  if (dediReturnFocus) dediReturnFocus.focus({ preventScroll: true });
+  dediReturnFocus = null;
 }
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && currentDediIndex !== null) closeDedicatoria(); });
+/* con la carta abierta, Tab no se escapa a la página de atrás */
+document.getElementById('dedi-modal').addEventListener('keydown', e => {
+  if (e.key !== 'Tab') return;
+  const items = [...e.currentTarget.querySelectorAll('button, a[href]')];
+  const first = items[0], last = items[items.length - 1];
+  if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+  else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+});
+/* Escape cierra solo lo de encima: primero la carta, después el panel de amigos */
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (currentDediIndex !== null) closeDedicatoria();
+  else if (open) toggleFriends();
+});
 
 /* ══════════ LISTA DE AMIGOS ══════════ */
 let open = false;
-(function buildFriends() {
+function mk(tag, cls, text) {
+  const n = document.createElement(tag);
+  n.className = cls;
+  if (text) n.textContent = text;
+  return n;
+}
+/* abre la carta con explosión (con teclado, desde el centro del elemento) */
+function openFrom(el, e, index) {
+  const r = el.getBoundingClientRect();
+  if (e.detail) burst(e.clientX, e.clientY); else burst(r.left + r.width / 2, r.top + r.height / 2);
+  openDedicatoria(index);
+}
+function buildFriends() {
   const inner = document.getElementById('friends-inner');
-  document.getElementById('fp-count').textContent = FRIENDS.length;
-  FRIENDS.forEach((f, i) => {
-    const el = document.createElement('div');
-    el.className = 'friend-item';
-    el.style.setProperty('--i', i);
-    el.style.setProperty('--r', (i % 2 ? 1 : -1) * 1.2 + 'deg');
-    el.innerHTML = `
-      <img class="friend-avatar" src="${f.avatar}" alt="${f.name}">
-      <div class="friend-info">
-        <div class="friend-name">${f.name}</div>
-        <div class="friend-status">${f.status}</div>
-      </div>
-      <div class="friend-online ${f.online ? 'online-dot' : 'offline-dot'}"></div>`;
-    el.addEventListener('click', e => { burst(e.clientX, e.clientY); openDedicatoria(f.dedi); });
+  let n = 0;
+  dedicatorias.forEach((f, index) => {
+    if (!f.destacado || f.oculto) return;
+    const el = mk('button', 'friend-item');
+    el.type = 'button';
+    el.style.setProperty('--i', n);
+    el.style.setProperty('--r', (n % 2 ? 1 : -1) * 1.2 + 'deg');
+    const img = mk('img', 'friend-avatar'); img.src = f.avatar || ''; img.alt = '';
+    const info = mk('span', 'friend-info');
+    info.append(mk('span', 'friend-name', f.nick || f.nombre), mk('span', 'friend-status', f.alias));
+    el.append(img, info, mk('span', 'friend-online ' + (f.online === false ? 'offline-dot' : 'online-dot')));
+    el.addEventListener('click', e => openFrom(el, e, index));
     inner.appendChild(el);
+    n++;
   });
+  document.getElementById('fp-count').textContent = n;
+}
+
+/* ══════════ MURO ══════════ */
+const SHOW_WALL = false;   /* true = mostrar el muro de dedicatorias debajo del perfil */
+function buildWall() {
+  if (!SHOW_WALL) return;
+  const grid = document.getElementById('wall-grid');
+  const tilts = [-2, 1.4, -1, 2.2, 1, -1.8, 1.8];
+  const seen = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    seen.unobserve(en.target);
+    en.target.classList.add('in');
+    setTimeout(() => en.target.classList.add('done'), 1000);   /* sin retraso para el hover */
+  }), { threshold: .1 });
+
+  let n = 0;
+  dedicatorias.forEach((f, index) => {
+    if (f.oculto) return;
+    const el = mk('button', 'note' + (n % 3 === 1 ? ' dark' : ''));
+    el.type = 'button';
+    el.style.setProperty('--r', tilts[n % tilts.length] + 'deg');
+    el.style.setProperty('--c', n % 4);
+    const av = mk('span', 'note-av', initialOf(f));
+    if (f.avatar) {
+      const img = document.createElement('img');
+      img.alt = ''; img.loading = 'lazy';
+      img.onerror = () => img.remove();   /* si falta la imagen queda la inicial */
+      img.src = f.avatar;
+      av.appendChild(img);
+    }
+    el.append(av, mk('span', 'note-name', f.nombre), mk('span', 'note-alias', f.alias), mk('span', 'note-text', f.dedicatoria));
+    el.addEventListener('click', e => openFrom(el, e, index));
+    grid.appendChild(el);
+    seen.observe(el);
+    n++;
+  });
+  document.getElementById('wall-count').textContent = n;
+  document.getElementById('muro').hidden = !n;
+  document.getElementById('fp-wall').hidden = !n;
+}
+function goToWall() {
+  if (open) toggleFriends();
+  document.getElementById('muro').scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth' });
+}
+
+/* botón V2 y reproductor compactos en móvil o al bajar */
+(function () {
+  const upd = () => document.documentElement.classList.toggle('mini', window.innerWidth <= 640 || window.scrollY > 140);
+  upd();
+  window.addEventListener('scroll', upd, { passive: true });
+  window.addEventListener('resize', upd);
 })();
 
 function toggleFriends() {
@@ -1055,10 +1342,8 @@ function toggleFriends() {
   panel.classList.toggle('open', open);
   panel.setAttribute('aria-hidden', String(!open));
   btn.classList.toggle('open', open);
+  (open ? document.getElementById('fp-close') : btn).focus({ preventScroll: true });
 }
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && open && currentDediIndex === null) toggleFriends();
-});
 
 /* ══════════ REPRODUCTOR ══════════ */
 function fitTitle() {
@@ -1078,20 +1363,26 @@ function fitTitle() {
 /* ══════════════════════════════════════════════
    V2.0  ·  edita aquí tus archivos y textos
    ══════════════════════════════════════════════ */
-/* Pon aquí el nombre EXACTO de tus archivos (el primero de cada lista).
-   Si no lo encuentra, prueba automáticamente nombres comunes. */
-const names = (bases, exts) => bases.flatMap(b => exts.map(e => 'assets/' + b + '.' + e));
+/* Pon aquí el nombre EXACTO de tus archivos. */
 const V2 = {
-  music:  ['assets/music_v2.mp3', ...names(['music_v2', 'music2', 'musicv2', 'music_2', 'music-v2', 'song_v2', 'song2', 'die4u', 'Die4u', 'v2'], ['mp3', 'ogg', 'wav', 'm4a'])],
-  avatar: ['assets/avatar_v2.png', ...names(['avatar_v2', 'avatar2', 'avatarv2', 'avatar_2', 'avatar-v2', 'v2'], ['png', 'jpg', 'jpeg', 'gif', 'webp'])],
-  cover:  ['assets/cover_v2.png', ...names(['cover_v2', 'cover2', 'coverv2', 'cover_2', 'cover-v2'], ['png', 'jpg', 'jpeg', 'gif', 'webp'])],
-  song:   'Price to play - STAIND',   // nombre que sale en el reproductor (V2)
-  quote:  { text: 'Let me see my halo', die: 'halo', heart: true },
-  scribble: '— PTP ✕',
+  music:  ['assets/music2.mp3'],
+  avatar: ['assets/avatar2.png'],
+  cover:  ['assets/cover2.png'],
+  song:   'Kool-Aid - Bring Me The Horizon',   // nombre que sale en el reproductor (V2)
+  quote:  { text: "Who's keeping score?", die: 'score?', heart: true },
+  scribble: '— Living✕',
   caption: 'lala ♡',
   s3: { icon: '☁', label: 'Blissfull' },
-  s1: 'The O.G',
-  s4: 'Instant Classic'
+  s1: 'The OG',
+  s4: 'Instant Classic',
+  /* ficha detrás de la foto: [campo, dato] (caben unos 6) */
+  ficha: [
+    ['alias',      'Juvia / Lala'],
+    ['pronouns',   'She/her'],
+    ['location',   'Unknown'],
+    ['listens to', 'Miranda'],
+    ['obsession',  'Fortnite']
+  ]
 };
 const V1 = {
   avatar: ['assets/avatar.png'],
@@ -1103,9 +1394,43 @@ const V1 = {
   s3: { icon: '☠', label: 'Alcoholic' },
   s1: 'Sometimes dev',
   s4: 'Second City Saint',
+  /* ficha detrás de la foto: [campo, dato] (caben unos 6) */
+  ficha: [
+    ['alias',      'Chocolata'],
+    ['pronouns',   'Caterpillar backhoe loader with tracks'],
+    ['location',   'My House'],
+    ['listens to', 'Maruosa'],
+    ['obsession',  'Turok'],
+  ],
   music: null   // se guarda al primer cambio (la que suena en index.html)
 };
 document.getElementById('nw-title').textContent = V1.song;
+
+/* ══════════ FICHA (reverso de la foto) ══════════ */
+function buildFicha(D, ver) {
+  document.getElementById('id-ver').textContent = ver;
+  /* la columna de campos se ensancha si hay nombres largos */
+  document.getElementById('id-rows').style.setProperty('--dt', D.ficha.some(([k]) => k.length > 7) ? '74px' : '46px');
+  document.getElementById('id-rows').replaceChildren(...D.ficha.map(([k, v], i) => {
+    const row = mk('div', 'id-row');
+    row.style.setProperty('--i', i);
+    row.append(mk('dt', '', k), mk('dd', '', v));
+    return row;
+  }));
+}
+function setFlip(on) {
+  const el = document.getElementById('flip');
+  el.classList.toggle('on', on);
+  el.setAttribute('aria-pressed', String(on));
+  document.getElementById('flip-back').setAttribute('aria-hidden', String(!on));
+}
+(function () {
+  const el = document.getElementById('flip');
+  const go = () => setFlip(!el.classList.contains('on'));
+  el.addEventListener('click', e => { go(); burst(e.clientX, e.clientY); });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) go(); } });
+})();
+buildFicha(V1, 'V1.0');
 
 fitTitle();
 
@@ -1113,6 +1438,7 @@ let isV2 = false, switching = false, localAudio = null, verToken = 0, userPaused
 
 /* texto que se "descifra" */
 function scramble(el, target, dur) {
+  if (REDUCED) { el.textContent = target; return; }
   const chars = '▓▒░#@%&*+x01/\\<>';
   const t0 = performance.now();
   (function step(now) {
@@ -1136,44 +1462,31 @@ function fadeTo(a, vol, ms, done) {
   })(t0);
 }
 const _imgCache = {}, _audCache = {};
-const _ls = {
-  get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
-  set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
-};
-/* Recuerda qué nombre de archivo funcionó: la próxima vez hace 1 sola petición en vez de probar todos. */
+/* devuelven el primer archivo de la lista que cargue (o null) y lo recuerdan */
 function firstImage(list) {
   const key = list.join('|');
-  if (_imgCache[key]) return _imgCache[key];
-  const lsKey = 'xs_img:' + list[0];
   const probe = u => new Promise(r => { const im = new Image(); im.onload = () => r(u); im.onerror = () => r(null); im.src = u; });
-  const full = () => Promise.all(list.map(probe)).then(r => {
-    const u = r.find(Boolean) || null;
-    if (u) { _ls.set(lsKey, u); if (list.length > 1) console.info('[V2] imagen encontrada:', u); }
-    return u;
-  });
-  const saved = list.length > 1 ? _ls.get(lsKey) : null;
-  return (_imgCache[key] = saved ? probe(saved).then(u => u || full()) : full());
+  return _imgCache[key] || (_imgCache[key] = Promise.all(list.map(probe)).then(r => r.find(Boolean) || null));
 }
 function firstAudio(list, base) {
   const key = base + '|' + list.join('|');
-  if (_audCache[key]) return _audCache[key];
-  const lsKey = 'xs_aud:' + list[0];
   const probe = u => new Promise(res => {
-    const a = new Audio(); let d = false;
-    const fin = v => { if (!d) { d = true; res(v); } };
-    a.addEventListener('loadedmetadata', () => fin(u)); a.addEventListener('canplay', () => fin(u));
-    a.addEventListener('error', () => fin(null));
+    const a = new Audio();
+    a.addEventListener('loadedmetadata', () => res(u), { once: true });
+    a.addEventListener('error', () => res(null), { once: true });
     a.preload = 'metadata'; a.src = u;
   });
-  const seq = async () => {
-    for (const c of list) {
-      const u = new URL(c, base).href;
-      if (await probe(u)) { _ls.set(lsKey, u); console.info('[V2] canción encontrada:', u); return u; }
-    }
+  return _audCache[key] || (_audCache[key] = (async () => {
+    for (const c of list) { const u = new URL(c, base).href; if (await probe(u)) return u; }
     return null;
-  };
-  const saved = _ls.get(lsKey);
-  return (_audCache[key] = saved ? probe(saved).then(u => u || seq()) : seq());
+  })());
+}
+/* recuerda en qué segundo quedó cada canción, para reanudarla al volver a ese perfil */
+const songPos = {};
+function savePos(a) { if (a.readyState >= 1) songPos[a.currentSrc] = a.currentTime; }
+function resumePos(a, url) {
+  const t = songPos[url];
+  if (t) a.addEventListener('loadedmetadata', () => { if (a.currentSrc === url && t < a.duration - 1) a.currentTime = t; }, { once: true });
 }
 function changeMusic(toV2, token) {
   const bgm = getBgm();
@@ -1183,12 +1496,12 @@ function changeMusic(toV2, token) {
   const play = url => {
     if (inParent) {
       const loud = bgm.volume > 0.05 ? bgm.volume : 0.8;
-      fadeTo(bgm, 0, 350, () => { bgm.src = url; bgm.load(); if (!userPaused) bgm.play().catch(() => {}); fadeTo(bgm, loud, 900); });
+      fadeTo(bgm, 0, 350, () => { savePos(bgm); resumePos(bgm, url); bgm.src = url; bgm.load(); if (!userPaused) bgm.play().catch(() => {}); fadeTo(bgm, loud, 900); });
     } else if (localAudio) {
-      const l = localAudio; fadeTo(l, 0, 350, () => l.pause()); localAudio = null;
-      if (url) { localAudio = new Audio(url); localAudio.loop = true; localAudio.volume = 0; if (!userPaused) localAudio.play().catch(() => {}); fadeTo(localAudio, 0.8, 900); }
+      const l = localAudio; savePos(l); fadeTo(l, 0, 350, () => l.pause()); localAudio = null;
+      if (url) { localAudio = new Audio(url); resumePos(localAudio, url); localAudio.loop = true; localAudio.volume = 0; if (!userPaused) localAudio.play().catch(() => {}); fadeTo(localAudio, 0.8, 900); }
     } else if (url) {
-      localAudio = new Audio(url); localAudio.loop = true; localAudio.volume = 0; if (!userPaused) localAudio.play().catch(() => {}); fadeTo(localAudio, 0.8, 900);
+      localAudio = new Audio(url); resumePos(localAudio, url); localAudio.loop = true; localAudio.volume = 0; if (!userPaused) localAudio.play().catch(() => {}); fadeTo(localAudio, 0.8, 900);
     }
   };
 
@@ -1225,6 +1538,10 @@ function applyVersion(toV2) {
     else console.warn('No encontré el cover. Probé:', D.cover);
   });
 
+  /* ficha: vuelve a mostrar la foto y cambia los datos */
+  setFlip(false);
+  buildFicha(D, toV2 ? 'V2.0' : 'V1.0');
+
   /* textos */
   buildQuote(D.quote.text, D.quote.die, D.quote.heart);
   scramble(document.getElementById('scribble'), D.scribble, 700);
@@ -1241,6 +1558,7 @@ function applyVersion(toV2) {
   const txt = toV2 ? 'volver a V1.0' : 'activar V2.0';
   lbl.textContent = txt; lbl.setAttribute('data-text', txt);
   document.getElementById('v2-btn').setAttribute('aria-label', txt);
+  document.getElementById('v2-mini').textContent = toV2 ? 'V1' : 'V2';
 
   changeMusic(toV2, token);
   if (window.__rain) window.__rain(toV2);
@@ -1339,7 +1657,7 @@ function runBoot() {
   return new Promise(done => {
     const el = document.getElementById('boot'), lines = document.getElementById('boot-lines');
     const fill = document.getElementById('boot-fill'), pct = document.getElementById('boot-pct');
-    const L = ['booting V2.0 ...', 'loading memories ........ ok', 'swapping heart.exe ...... ok', 'syncing PTP ........... ok', 'color.mode = blue ....... ok', 'all systems feel something \u2661'];
+    const L = ['booting V2.0 ...', 'loading memories ........ ok', 'swapping heart.exe ...... ok', 'syncing Kool-Aid ........ ok', 'color.mode = blue ....... ok', 'all systems feel something \u2661'];
     lines.innerHTML = ''; fill.style.width = '0%'; pct.textContent = '0%';
     el.classList.remove('out'); el.classList.add('on');
     let shown = 0, skip = false, ended = false;
@@ -1389,6 +1707,7 @@ function runBoot() {
   }
   window.__rainPause = function (p) { paused = p; if (!p && run) { cancelAnimationFrame(raf); frame(); } };
   window.__rain = function (on) {
+    if (REDUCED) return;
     if (on) {
       const v = getComputedStyle(document.documentElement).getPropertyValue('--ro').trim();
       if (v) rgb = v.replace(/\s+/g, '');
@@ -1412,6 +1731,8 @@ const REAL_EQ = true;   /* false = ecualizador simulado (por si el audio real di
   const fmt = t => { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + String(t % 60).padStart(2, '0'); };
 
   let playing = false, analyser = null, data = null, eqBusy = false;
+  let bassAn = null, bassData = null, bassAvg = 0, bassPeak = 0, beat = 0;
+  const pulseEl = document.getElementById('pulse'), auroraEl = document.getElementById('aurora');
   let dragging = false;
 
   /* estado visual */
@@ -1464,6 +1785,10 @@ const REAL_EQ = true;   /* false = ecualizador simulado (por si el audio real di
         const an = ctx.createAnalyser(); an.fftSize = 64; an.smoothingTimeConstant = 0.78;
         src.connect(an); an.connect(ctx.destination);
         analyser = an; data = new Uint8Array(an.frequencyBinCount);
+        if (!REDUCED) {   /* analizador aparte, más fino y rápido, solo para el bajo */
+          bassAn = ctx.createAnalyser(); bassAn.fftSize = 1024; bassAn.smoothingTimeConstant = 0.35;
+          src.connect(bassAn); bassData = new Uint8Array(bassAn.frequencyBinCount);
+        }
         root.classList.add('real');
       }).catch(() => { eqBusy = false; });
     } catch (e) { eqBusy = false; }
@@ -1473,10 +1798,30 @@ const REAL_EQ = true;   /* false = ecualizador simulado (por si el audio real di
 
   const groups = [[0, 1], [2, 4], [5, 8], [9, 15], [16, 28]];
   let drawing = false;
+
+  /* la ventana y el fondo laten con el bajo */
+  const BEAT = 1;                         /* intensidad: 0 = apagado, 1 = normal, 2 = fuerte */
+  function paintBeat() {
+    pulseEl.style.opacity = Math.min(1, beat * BEAT).toFixed(3);
+    auroraEl.style.transform = beat > .005 ? 'scale(' + (1 + beat * BEAT * .09).toFixed(4) + ')' : '';
+  }
+  function drawBeat() {
+    if (!bassAn) return;
+    bassAn.getByteFrequencyData(bassData);
+    let s = 0; for (let j = 1; j <= 4; j++) s += bassData[j];   /* ≈ 40-200 Hz */
+    const level = s / 4 / 255;
+    bassAvg += (level - bassAvg) * .04;                          /* media reciente: resalta el golpe, no el volumen */
+    const over = Math.max(0, level - bassAvg);
+    bassPeak = Math.max(over, bassPeak * .992, .04);             /* se adapta a cada canción */
+    const hit = over / bassPeak;
+    beat = Math.max(hit, beat * .9);                             /* sube de golpe, baja suave */
+    paintBeat();
+  }
   function drawEQ() {                     /* solo corre mientras suena música y la pestaña está visible */
-    if (!analyser || !playing || document.hidden) { drawing = false; bars.forEach(b => { b.style.height = ''; }); return; }
+    if (!analyser || !playing || document.hidden) { drawing = false; bars.forEach(b => { b.style.height = ''; }); beat = 0; paintBeat(); return; }
     requestAnimationFrame(drawEQ);
     analyser.getByteFrequencyData(data);
+    drawBeat();
     bars.forEach((b, i) => {
       const [lo, hi] = groups[i] || [0, 4]; let sum = 0;
       for (let j = lo; j <= hi; j++) sum += data[j] || 0;
