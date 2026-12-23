@@ -1,0 +1,110 @@
+{
+  "pageTitle": "Profile",
+  "id": "291296788",
+  "windowTitle": "✕ profile ✕",
+  "status": "still here",
+  "aboutTitle": "about me",
+  "cardTitle": "id card",
+  "marquee": ["Radiant", "Beauty", "Perfect", "Dashing"],
+  "particles": ["†", "✕", "♡", "⋆", "✦", "✕"],
+  "shop": {
+    "title": "Vendo pcbacks",
+    "subtitle": "ver mi galería ↗",
+    "url": "https://flic.kr/ps/3UxWPC"
+  },
+  "versions": {
+    "v1": {
+      "name": "V1.0",
+      "short": "V1",
+      "switchLabel": "activar V2.0",
+      "avatar": "assets/img/avatar.png",
+      "caption": "chocolata ♡",
+      "cover": "assets/img/cover.png",
+      "music": "assets/audio/music.mp3",
+      "song": "Hell Above - Pierce the Veil",
+      "quote": { "text": "Love your hate", "highlight": "hate", "heart": false },
+      "scribble": "— Misseria Cantare ✕",
+      "stickers": [
+        { "icon": "✕", "label": "Sometimes dev" },
+        { "icon": "†", "label": "Shitposter" },
+        { "icon": "☠", "label": "Alcoholic" },
+        { "icon": "♛", "label": "Second City Saint" },
+        { "icon": "crazy", "label": "Schizophrenic" }
+      ],
+      "card": [
+        ["alias", "Chocolata"],
+        ["pronouns", "Caterpillar backhoe loader with tracks"],
+        ["location", "My House"],
+        ["listens to", "Maruosa"],
+        ["obsession", "Turok"]
+      ],
+      "trail": ["†", "✕", "♡", "⋆"]
+    },
+    "v2": {
+      "name": "V2.0",
+      "short": "V2",
+      "switchLabel": "volver a V1.0",
+      "avatar": "assets/img/avatar2.png",
+      "caption": "lala ♡",
+      "cover": "assets/img/cover2.png",
+      "music": "assets/audio/music2.mp3",
+      "song": "Kool-Aid - Bring Me The Horizon",
+      "quote": { "text": "Who's keeping score?", "highlight": "score?", "heart": true },
+      "scribble": "— Living✕",
+      "stickers": [
+        { "icon": "✕", "label": "The OG" },
+        { "icon": "†", "label": "Shitposter" },
+        { "icon": "☁", "label": "Blissfull" },
+        { "icon": "♛", "label": "Instant Classic" },
+        { "icon": "crazy", "label": "Schizophrenic" }
+      ],
+      "card": [
+        ["alias", "Juvia / Lala"],
+        ["pronouns", "She/her"],
+        ["location", "Unknown"],
+        ["listens to", "Miranda"],
+        ["obsession", "Fortnite"]
+      ],
+      "trail": ["✦", "✧", "❄", "·"]
+    }
+  },
+  "switchBadge": "NEW",
+  "boot": {
+    "logo": "V2.0",
+    "skip": "toca para saltar",
+    "lines": [
+      "booting V2.0 ...",
+      "loading memories ........ ok",
+      "swapping heart.exe ...... ok",
+      "syncing Kool-Aid ........ ok",
+      "color.mode = blue ....... ok",
+      "all systems feel something ♡"
+    ]
+  },
+  "player": {
+    "playing": "playing",
+    "paused": "paused",
+    "beat": 1,
+    "realEqualizer": true
+  },
+  "letters": {
+    "msPerChar": 45,
+    "maxSeconds": 28,
+    "hint": "toca para leer todo ♡",
+    "visit": "visitar su space",
+    "noPage": "aún sin casita",
+    "noPageNote": "todavía no hay página"
+  },
+  "friendsPanel": {
+    "button": "Friends",
+    "title": "friends",
+    "note": "Dedicatorias ♡",
+    "wallLink": "ver el muro completo ↓",
+    "error": "no se pudieron cargar las dedicatorias :("
+  },
+  "wall": {
+    "show": false,
+    "title": "el muro",
+    "subtitle": "dedicatorias · toca una para leerla ♡"
+  }
+}

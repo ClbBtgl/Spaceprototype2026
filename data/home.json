@@ -1,0 +1,14 @@
+{
+  "pageTitle": "Youtopia",
+  "windowTitle": "✕ welcome ✕",
+  "status": "online",
+  "title": "ENTER YOUTOPIA",
+  "subtitle": "Welcome",
+  "tag": "† enter †",
+  "button": "Enter",
+  "hint": "press enter ✕",
+  "volume": 0.8,
+  "profilePage": "pokemon_profile.html",
+  "particles": ["†", "✕", "♡", "⋆", "✦", "✕"],
+  "trail": ["†", "✕", "♡", "⋆"]
+}
