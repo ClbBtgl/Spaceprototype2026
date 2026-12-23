@@ -4,10 +4,25 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title data-t="pageTitle">Profile</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=Caveat:wght@500;700&family=Rock+Salt&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/rock-salt.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="data/profile.json" as="fetch" crossorigin>
+<link rel="preload" href="data/friends.json" as="fetch" crossorigin>
+<link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/profile.css">
+<link rel="modulepreload" href="js/shared/dom.js">
+<link rel="modulepreload" href="js/shared/effects.js">
+<link rel="modulepreload" href="js/profile/card.js">
+<link rel="modulepreload" href="js/profile/letters.js">
+<link rel="modulepreload" href="js/profile/friends.js">
+<link rel="modulepreload" href="js/profile/wall.js">
+<link rel="modulepreload" href="js/profile/player.js">
+<link rel="modulepreload" href="js/profile/versions.js">
+<link rel="modulepreload" href="js/profile/rain.js">
+<link rel="modulepreload" href="js/profile/equalizer.js">
+<link rel="modulepreload" href="js/profile/music.js">
+<link rel="modulepreload" href="js/profile/boot.js">
+<link rel="modulepreload" href="js/profile/glitch.js">
 <script src="js/shared/check-server.js"></script>
 <script type="module" src="js/profile/main.js"></script>
 </head>

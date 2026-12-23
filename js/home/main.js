@@ -7,11 +7,13 @@ import { initGlitter, initTilt } from './decor.js';
 const wait = ms => new Promise(r => setTimeout(r, ms));
 const glitchNoise = initGlitchCanvas();
 const root = document.documentElement;
+let musicReady = Promise.resolve();
 
 function startMusic(volume) {
   const bgm = $('bgm');
   bgm.volume = 0;
-  bgm.play().catch(() => {});
+  if (bgm.src) bgm.play().catch(() => {});
+  else musicReady.then(() => bgm.play()).catch(() => {});
   let v = 0;
   const timer = setInterval(() => {
     v = Math.min(v + .03, volume);
@@ -73,9 +75,10 @@ async function enter(home) {
 }
 
 async function init() {
-  const [home, profile] = await Promise.all([loadJSON('data/home.json'), loadJSON('data/profile.json')]);
-  $('bgm').src = profile.versions.v1.music;
+  const home = await loadJSON('data/home.json');
   fillTexts(home);
+  musicReady = loadJSON('data/profile.json').then(profile => { $('bgm').src = profile.versions.v1.music; });
+  musicReady.catch(showLoadError);
   setTrail(home.trail);
   initSparkles(home.particles, 14);
   initTrail();
