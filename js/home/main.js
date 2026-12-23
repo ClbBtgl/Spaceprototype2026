@@ -91,6 +91,7 @@ async function init() {
       enter(home);
     }
   });
+  if (window.earlyEnter) enter(home);
 }
 
 init().catch(showLoadError);
