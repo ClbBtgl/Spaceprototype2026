@@ -84,13 +84,7 @@ async function init() {
   initTrail();
   initGlitter();
   initTilt();
-  $('startBtn').addEventListener('click', () => enter(home));
-  document.addEventListener('keydown', e => {
-    if ((e.code === 'Enter' || e.code === 'Space') && !$('startBtn').disabled) {
-      e.preventDefault();
-      enter(home);
-    }
-  });
+  document.addEventListener('enter-request', () => enter(home));
   if (window.earlyEnter) enter(home);
 }
 
