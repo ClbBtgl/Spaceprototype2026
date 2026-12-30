@@ -1,11 +1,7 @@
 {
   "pageTitle": "Profile",
   "id": "291296788",
-  "windowTitle": "✕ profile ✕",
-  "status": "still here",
-  "aboutTitle": "about me",
   "cardTitle": "id card",
-  "marquee": ["Radiant", "Beauty", "Perfect", "Dashing"],
   "particles": ["†", "✕", "♡", "⋆", "✦", "✕"],
   "shop": {
     "title": "Vendo pcbacks",
@@ -14,9 +10,15 @@
   },
   "versions": {
     "v1": {
-      "name": "V1.0",
-      "short": "V1",
-      "switchLabel": "activar V2.0",
+      "name": "Consolidation",
+      "short": "CON",
+      "switchLabel": "ENTER THE NEXUM",
+      "windowTitle": "✕ profile ✕",
+      "status": "still here",
+      "aboutTitle": "about me",
+      "sfx": "",
+      "crazy": { "seconds": 6.5, "hook": "don't press!", "phrase": ["LET", "ME", "IN"], "channel": "CH 06" },
+      "marquee": { "words": ["Radiant", "Beauty", "Perfect", "Dashing"], "separator": "†" },
       "avatar": "assets/img/avatar.png",
       "caption": "chocolata ♡",
       "cover": "assets/img/cover.png",
@@ -41,16 +43,22 @@
       "trail": ["†", "✕", "♡", "⋆"]
     },
     "v2": {
-      "name": "V2.0",
-      "short": "V2",
-      "switchLabel": "volver a V1.0",
+      "name": "Nexum",
+      "short": "NEX",
+      "switchLabel": "Return to Consolidation",
+      "windowTitle": "chapter 02",
+      "status": "still raining",
+      "aboutTitle": "about me",
+      "sfx": "ザァァ",
+      "crazy": { "seconds": 5.5, "hook": "do NOT touch", "words": ["ゴゴゴ", "!?", "ドドド", "AAAA", "ゴゴゴ", "?!"], "things": ["☂", "✕", "♡", "☁", "☠", "♛", "✦", "†"], "finale": "ドン!!" },
+      "marquee": { "words": ["Drip", "Drip", "Drop"], "separator": "☂" },
       "avatar": "assets/img/avatar2.png",
       "caption": "lala ♡",
       "cover": "assets/img/cover2.png",
       "music": "assets/audio/music2.mp3",
-      "song": "Kool-Aid - Bring Me The Horizon",
-      "quote": { "text": "Who's keeping score?", "highlight": "score?", "heart": true },
-      "scribble": "— Living✕",
+      "song": "X - Poppy",
+      "quote": { "text": "I wanna love everyone", "highlight": "everyone", "heart": true },
+      "scribble": "— X",
       "stickers": [
         { "icon": "✕", "label": "The OG" },
         { "icon": "†", "label": "Shitposter" },
@@ -70,14 +78,14 @@
   },
   "switchBadge": "NEW",
   "boot": {
-    "logo": "V2.0",
+    "logo": "Nexum",
     "skip": "toca para saltar",
     "lines": [
-      "booting V2.0 ...",
+      "booting Nexum ...",
       "loading memories ........ ok",
       "swapping heart.exe ...... ok",
-      "syncing Kool-Aid ........ ok",
-      "color.mode = blue ....... ok",
+      "syncing X ............... ok",
+      "inking the panels ....... ok",
       "all systems feel something ♡"
     ]
   },

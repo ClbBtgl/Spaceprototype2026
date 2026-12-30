@@ -1,0 +1,110 @@
+.sticker[data-crazy] { --c1: #ff2d6f; --c2: #00e5ff; z-index: 2; animation: czCall 2.8s steps(1) infinite; }
+.sticker[data-crazy]:hover, .sticker[data-crazy]:focus-visible,
+.sticker[data-crazy]:hover .lbl::before, .sticker[data-crazy]:hover .lbl::after { animation-duration: .7s; }
+@keyframes czCall {
+  0%, 64%, 100% { transform: rotate(-2.5deg); filter: drop-shadow(-2px 0 var(--c1)) drop-shadow(2px 0 var(--c2)); }
+  8%, 24%, 40%, 56% { transform: rotate(-2.5deg) translate(1px, -2px); filter: drop-shadow(-3px 0 var(--c1)) drop-shadow(3px 0 var(--c2)); }
+  16%, 32%, 48% { transform: rotate(-2.5deg) translate(-1px, 0); filter: drop-shadow(-2px 0 var(--c1)) drop-shadow(2px 0 var(--c2)); }
+  70% { transform: rotate(2deg) translate(-9px, 2px) skewX(-14deg) scale(1.05); filter: drop-shadow(-9px 0 var(--c1)) drop-shadow(9px 0 var(--c2)); }
+  75% { transform: rotate(-6deg) translate(10px, -4px) skewX(10deg) scale(1.1); filter: drop-shadow(8px 0 var(--c1)) drop-shadow(-8px 0 var(--c2)); }
+  80% { transform: rotate(-1deg) translate(-5px, 3px) scale(1.12, .9); filter: drop-shadow(-12px 0 var(--c1)) drop-shadow(12px 0 var(--c2)); }
+  85% { transform: rotate(3deg) translate(6px, 0) skewX(-8deg) scale(1.08); filter: drop-shadow(5px 0 var(--c1)) drop-shadow(-5px 0 var(--c2)); }
+  90% { transform: rotate(-2.5deg) scale(1.06); filter: drop-shadow(-4px 0 var(--c1)) drop-shadow(4px 0 var(--c2)); }
+}
+.sticker[data-crazy] .lbl { position: relative; }
+.sticker[data-crazy] .lbl::before, .sticker[data-crazy] .lbl::after { content: attr(data-text); position: absolute; inset: 0; white-space: nowrap; pointer-events: none; }
+.sticker[data-crazy] .lbl::before { color: var(--c2); animation: czCutA 2.8s steps(1) infinite; }
+.sticker[data-crazy] .lbl::after { color: var(--c1); animation: czCutB 2.8s steps(1) infinite; }
+@keyframes czCutA {
+  0%, 66%, 88%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 100% 0); }
+  70% { opacity: 1; transform: translateX(-7px); clip-path: inset(0 -9px 68% -9px); }
+  76% { opacity: 1; transform: translateX(8px); clip-path: inset(66% -9px 6% -9px); }
+  82% { opacity: 1; transform: translateX(-5px); clip-path: inset(30% -9px 48% -9px); }
+}
+@keyframes czCutB {
+  0%, 66%, 88%, 100% { opacity: 0; transform: none; clip-path: inset(0 0 100% 0); }
+  70% { opacity: 1; transform: translateX(8px); clip-path: inset(64% -9px 8% -9px); }
+  76% { opacity: 1; transform: translateX(-9px); clip-path: inset(4% -9px 72% -9px); }
+  82% { opacity: 1; transform: translateX(6px); clip-path: inset(72% -9px 2% -9px); }
+}
+.cz-hook {
+  position: absolute; right: -16px; top: -17px; z-index: 2; padding: 3px 10px; white-space: nowrap; pointer-events: none;
+  border: 1px solid var(--rose); border-radius: 6px; background: var(--ink0); color: #fff;
+  font: 400 11px/1.5 'Rock Salt', cursive; rotate: 7deg; animation: czHook 1.1s ease-in-out infinite alternate;
+}
+@keyframes czHook { from { scale: 1; } to { scale: 1.13; } }
+:root.v2 .cz-hook { right: -6px; top: 0; border: 3px solid var(--ink); border-radius: 0; background: #ff5a4f; color: #0c0f1a; font: 400 12px/1.4 var(--display); }
+.crazy-on .cz-hook { display: none; }
+
+.crazy-layer { position: fixed; inset: 0; z-index: 550; overflow: hidden; pointer-events: none; transition: opacity .4s; }
+.crazy-layer.out { opacity: 0; }
+.crazy-layer > * { position: absolute; }
+
+.crazy-on .sticker { animation: czSticker 1.3s ease-in-out infinite alternate; }
+.crazy-on .sticker:nth-child(even) { animation-duration: .9s; animation-direction: alternate-reverse; }
+@keyframes czSticker { from { transform: rotate(-16deg) translateY(12px) scale(.9); } to { transform: rotate(18deg) translateY(-16px) scale(1.12); } }
+
+.cz-v1 { background: #000; animation: tvDark .12s linear both; }
+@keyframes tvDark { from { opacity: 0; } to { opacity: 1; } }
+.cz-v1.out { transition: opacity .15s; }
+.tv-screen {
+  inset: 0; overflow: hidden; border-radius: 34px / 44px; background: #0b0708;
+  animation: tvOn .5s cubic-bezier(.2, .9, .3, 1) .1s both;
+}
+.tv-screen > * { position: absolute; inset: 0; }
+.tv-screen canvas { width: 100%; height: 100%; filter: contrast(1.12); }
+@keyframes tvOn {
+  0% { transform: scale(.02, .006); filter: brightness(3); }
+  45% { transform: scale(1, .006); filter: brightness(3); }
+  100% { transform: scale(1); filter: brightness(1); }
+}
+.tv-screen.off { animation: tvOff .42s cubic-bezier(.6, 0, .8, .4) both; }
+@keyframes tvOff {
+  0% { transform: scale(1); filter: brightness(1); }
+  55% { transform: scale(1, .006); filter: brightness(3); }
+  100% { transform: scale(0, .004); filter: brightness(3); }
+}
+.tv-lines { background: repeating-linear-gradient(to bottom, rgba(0, 0, 0, .34) 0 1.5px, transparent 1.5px 4px); }
+.tv-screen > .tv-roll { bottom: auto; height: 22%; background: linear-gradient(transparent, rgba(255, 255, 255, .09) 60%, rgba(255, 255, 255, .2) 97%, transparent); animation: tvRoll 2.6s linear infinite; }
+@keyframes tvRoll { from { transform: translateY(-110%); } to { transform: translateY(520%); } }
+.tv-screen > .tv-osd {
+  inset: 34px 44px auto auto; font: 700 clamp(20px, 2.6vw, 34px)/1 ui-monospace, Consolas, monospace; color: #7dffa0;
+  text-shadow: 0 0 10px rgba(125, 255, 160, .8), 2px 0 rgba(255, 26, 60, .6), -2px 0 rgba(24, 200, 255, .6);
+}
+.tv-glass { border-radius: inherit; background: radial-gradient(ellipse at 30% 12%, rgba(255, 255, 255, .1), transparent 45%); box-shadow: inset 0 0 130px 30px rgba(0, 0, 0, .85), inset 0 0 0 3px rgba(255, 255, 255, .06); }
+
+.cz-lines {
+  inset: -10%;
+  background: repeating-conic-gradient(from 0deg at 50% 50%, #0c0f1a 0 .6deg, transparent .6deg 3.4deg, #ff5a4f 3.4deg 3.8deg, transparent 3.8deg 7deg);
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent 42%, #000 82%); mask-image: radial-gradient(ellipse at center, transparent 42%, #000 82%);
+  animation: czLines 2.5s ease-in-out infinite alternate;
+}
+@keyframes czLines { from { transform: rotate(-4deg) scale(1); } to { transform: rotate(5deg) scale(1.15); } }
+.cz-sfx, .cz-finale { filter: drop-shadow(-6px 0 #ff2d6f) drop-shadow(6px 0 #00e5ff); }
+.cz-sfx {
+  transform: translate(-50%, -50%) rotate(var(--r)); white-space: nowrap; font-family: 'Dela Gothic One', 'Arial Black', sans-serif;
+  font-size: clamp(44px, 9vw, 120px); line-height: 1; color: #fbfcfe; -webkit-text-stroke: 14px #0c0f1a; paint-order: stroke fill;
+  animation: czStomp 1.7s cubic-bezier(.2, 1.5, .4, 1) var(--dl) both;
+}
+.cz-sfx:nth-child(even) { color: #ff5a4f; }
+@keyframes czStomp { 0% { opacity: 0; scale: 2.6; } 14%, 78% { opacity: 1; scale: 1; } 46% { scale: 1.08; } 100% { opacity: 0; scale: .7; } }
+.cz-thing {
+  font-family: 'Segoe UI Symbol', 'Noto Sans Symbols 2', 'Dela Gothic One', sans-serif; font-size: var(--z); line-height: 1; color: #fbfcfe;
+  -webkit-text-stroke: 10px #0c0f1a; paint-order: stroke fill; animation: czFly var(--d) linear var(--dl) both;
+}
+.cz-thing:nth-child(3n) { color: #2f6bff; }
+.cz-thing:nth-child(3n + 1) { color: #ff5a4f; }
+.cz-slices { inset: 0; }
+.cz-slice, .cz-block { position: absolute; height: var(--h); }
+.cz-slice { width: 100%; -webkit-backdrop-filter: hue-rotate(var(--hue)) contrast(1.6) saturate(1.8); backdrop-filter: hue-rotate(var(--hue)) contrast(1.6) saturate(1.8); border-left: 40px solid var(--tone); }
+.cz-block { width: calc(var(--h) * 3); background: var(--tone); mix-blend-mode: multiply; }
+@keyframes czFly {
+  from { transform: translateX(calc(var(--dir) * -70vw)) rotate(0deg); }
+  to { transform: translateX(calc(var(--dir) * 70vw)) rotate(calc(var(--dir) * 540deg)); }
+}
+.cz-finale {
+  left: 50%; top: 50%; transform: translate(-50%, -50%) rotate(-7deg); white-space: nowrap;
+  font-family: 'Dela Gothic One', 'Arial Black', sans-serif; font-size: clamp(90px, 23vw, 330px); line-height: 1; color: #2f6bff;
+  -webkit-text-stroke: 24px #0c0f1a; paint-order: stroke fill; animation: czFinale .35s cubic-bezier(.2, 1.4, .4, 1) both;
+}
+@keyframes czFinale { from { opacity: 0; scale: 3; } to { opacity: 1; scale: 1; } }

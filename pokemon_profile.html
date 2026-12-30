@@ -10,6 +10,8 @@
 <link rel="preload" href="data/friends.json" as="fetch" crossorigin>
 <link rel="stylesheet" href="css/fonts.css">
 <link rel="stylesheet" href="css/profile.css">
+<link rel="stylesheet" href="css/profile-v2.css">
+<link rel="stylesheet" href="css/crazy.css">
 <link rel="modulepreload" href="js/shared/dom.js">
 <link rel="modulepreload" href="js/shared/effects.js">
 <link rel="modulepreload" href="js/profile/card.js">
@@ -23,6 +25,8 @@
 <link rel="modulepreload" href="js/profile/music.js">
 <link rel="modulepreload" href="js/profile/boot.js">
 <link rel="modulepreload" href="js/profile/glitch.js">
+<link rel="modulepreload" href="js/profile/crazy.js">
+<link rel="modulepreload" href="js/profile/tv.js">
 <script src="js/shared/check-server.js"></script>
 <script type="module" src="js/profile/main.js"></script>
 </head>
@@ -89,13 +93,14 @@
   <div class="checker"></div>
   <div class="titlebar">
     <div class="dots"><i></i><i></i><i></i></div>
-    <span class="tb-title" data-t="windowTitle"></span>
+    <span class="tb-title" data-v="windowTitle"></span>
     <div class="tb-line"></div>
-    <span class="tb-live" data-t="status"></span>
+    <span class="tb-live" data-v="status"></span>
   </div>
 
   <div class="layout">
     <aside class="side">
+      <span class="sfx" data-v="sfx" aria-hidden="true"></span>
       <div class="polaroid-wrap">
         <div class="orbiter" style="--s:9s"><span style="transform:translate(-50%,-50%) translateX(150px)">✦</span></div>
         <div class="orbiter" style="--s:14s;animation-direction:reverse"><span style="transform:translate(-50%,-50%) translateY(-185px);font-size:14px">✧</span></div>
@@ -152,7 +157,7 @@
         <div class="scribble" id="scribble"></div>
       </div>
 
-      <div class="about-head" data-t="aboutTitle"></div>
+      <div class="about-head" data-v="aboutTitle"></div>
 
       <div class="stickers" id="stickers"></div>
 

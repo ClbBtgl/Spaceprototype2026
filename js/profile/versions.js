@@ -6,6 +6,7 @@ import { fitTitle } from './player.js';
 import { runBoot } from './boot.js';
 import { runGlitch } from './glitch.js';
 import { setRain } from './rain.js';
+import { startCrazy, stopCrazy } from './crazy.js';
 
 let data, current = 'v1', switching = false, request = 0;
 const images = {};
@@ -46,12 +47,32 @@ function buildStickers(key, ms) {
     const el = mk('div', 'sticker s' + (i % 5 + 1));
     const ico = mk('i', '');
     ico.setAttribute('aria-hidden', 'true');
-    if (icon === 'crazy') ico.append($('icon-crazy').content.cloneNode(true)); else ico.textContent = icon;
+    if (icon === 'crazy') {
+      ico.append($('icon-crazy').content.cloneNode(true));
+      el.dataset.crazy = '';
+      el.tabIndex = 0;
+      el.setAttribute('role', 'button');
+      el.append(mk('span', 'cz-hook', data.versions[key].crazy.hook));
+    } else ico.textContent = icon;
     const text = mk('span', 'lbl', label);
+    text.dataset.text = label;
     if (previous[i]?.label !== label) setText(text, label, ms);
     el.append(ico, text);
     return el;
   }));
+}
+
+function buildMarquee({ words, separator }) {
+  const items = [];
+  const copies = Math.ceil(8 / words.length) * 2;
+  for (let i = 0; i < copies; i++) {
+    words.forEach(word => {
+      const span = mk('span', '', word + '  ');
+      span.append(mk('em', '', separator));
+      items.push(span);
+    });
+  }
+  $('marquee-track').replaceChildren(...items);
 }
 
 function showTexts(key, ms) {
@@ -73,6 +94,8 @@ function render(key, ms) {
   showImage($('cover-img'), $('cover-fallback'), v.cover, id);
   setFlip(false);
   buildCard(v.card, v.name);
+  buildMarquee(v.marquee);
+  document.querySelectorAll('[data-v]').forEach(el => { el.textContent = v[el.dataset.v] || ''; });
   showTexts(key, ms);
   setTrail(v.trail, key === 'v2');
 
@@ -90,6 +113,7 @@ function changeTo(key) {
 
 function switchVersion() {
   if (switching) return;
+  stopCrazy();
   const key = other(current), btn = $('v2-btn');
   if (REDUCED) return changeTo(key);
 
@@ -122,9 +146,19 @@ export function initVersions(profile) {
   $('v2-btn').addEventListener('click', switchVersion);
   $('stickers').addEventListener('click', e => {
     const sticker = e.target.closest('.sticker');
-    if (sticker) burstFrom(sticker, e);
+    if (!sticker) return;
+    burstFrom(sticker, e);
+    if ('crazy' in sticker.dataset) startCrazy(current, data.versions[current].crazy);
+  });
+  $('stickers').addEventListener('keydown', e => {
+    if ((e.key !== 'Enter' && e.key !== ' ') || !('crazy' in e.target.dataset)) return;
+    e.preventDefault();
+    startCrazy(current, data.versions[current].crazy);
   });
   loadImage(data.versions.v2.avatar);
   loadImage(data.versions.v2.cover);
   preloadMusic(data.versions.v2.music);
+  document.fonts.load('16px "Protest Revolution"');
+  document.fonts.load('16px "Dela Gothic One"');
+  document.fonts.load('700 16px "Zen Maru Gothic"');
 }
